@@ -1,0 +1,674 @@
+/* «Объясни за минуту» – игра на экран для молодёжки
+ * Палитра проекта: dark blue #0F1B2D, gold #D4A843 (Команда 1), teal #5B8CA8 (Команда 2),
+ * green #5BA88C – угадали, red #C75B5B – пропуск / последние секунды
+ */
+
+:root {
+  --bg: #0F1B2D;
+  --bg-deep: #0A1422;
+  --card: rgba(255, 255, 255, 0.045);
+  --card-strong: rgba(255, 255, 255, 0.08);
+  --gold: #D4A843;
+  --teal: #5B8CA8;
+  --green: #5BA88C;
+  --red: #C75B5B;
+  --text: #F0EBE0;
+  --muted: #7A8BA8;
+  --line: rgba(122, 139, 168, 0.28);
+  --team: var(--gold);
+  --font: "Montserrat", Helvetica, Arial, sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  height: 100%;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font);
+  overflow: hidden;
+}
+
+body {
+  background:
+    radial-gradient(ellipse at 15% 0%, rgba(212, 168, 67, 0.09), transparent 55%),
+    radial-gradient(ellipse at 85% 100%, rgba(91, 140, 168, 0.11), transparent 55%),
+    var(--bg);
+}
+
+body.team-1 { --team: var(--teal); }
+
+button { font-family: inherit; cursor: pointer; }
+
+kbd {
+  display: inline-block;
+  font-family: var(--font);
+  font-size: 0.5em;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  padding: 0.2em 0.55em;
+  margin-left: 0.6em;
+  border-radius: 0.4em;
+  border: 1px solid currentColor;
+  opacity: 0.6;
+  vertical-align: middle;
+}
+
+.app {
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  padding: clamp(12px, 2vh, 24px) clamp(16px, 3vw, 48px);
+  gap: clamp(8px, 1.5vh, 18px);
+}
+
+/* ============ Табло ============ */
+
+.topbar {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: clamp(12px, 2vw, 32px);
+  padding-right: 150px;   /* место под кнопки-инструменты */
+}
+
+.team-card {
+  --c: var(--gold);
+  display: flex;
+  align-items: center;
+  gap: clamp(12px, 1.5vw, 24px);
+  padding: clamp(8px, 1.2vh, 14px) clamp(14px, 1.6vw, 26px);
+  border-radius: 18px;
+  background: var(--card);
+  border: 2px solid transparent;
+  min-width: 0;
+  transition: border-color .3s, background .3s, transform .3s, opacity .3s;
+  opacity: 0.72;
+}
+.team-card.t1 { --c: var(--teal); justify-content: flex-end; }
+.team-card.active {
+  opacity: 1;
+  border-color: var(--c);
+  background: color-mix(in srgb, var(--c) 14%, transparent);
+  box-shadow: 0 0 32px color-mix(in srgb, var(--c) 25%, transparent);
+}
+.app.no-active .team-card { opacity: 1; }
+
+.team-name {
+  font-weight: 700;
+  font-size: clamp(18px, 2vw, 30px);
+  color: var(--c);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  cursor: text;
+  border-radius: 6px;
+  padding: 2px 6px;
+  outline: none;
+}
+.team-name:hover { background: rgba(255, 255, 255, 0.06); }
+.team-name[contenteditable="true"] {
+  background: rgba(255, 255, 255, 0.1);
+  box-shadow: 0 0 0 2px var(--c);
+  text-overflow: clip;
+}
+
+.team-score {
+  font-weight: 900;
+  font-size: clamp(34px, 4.4vw, 64px);
+  line-height: 1;
+  color: var(--text);
+  font-variant-numeric: tabular-nums;
+  min-width: 1.2em;
+  text-align: center;
+}
+.team-score.bump { animation: bump .45s ease; }
+@keyframes bump {
+  0% { transform: scale(1); }
+  40% { transform: scale(1.35); color: var(--green); }
+  100% { transform: scale(1); }
+}
+.team-score.drop { animation: drop .45s ease; }
+@keyframes drop {
+  0% { transform: scale(1); }
+  40% { transform: scale(0.8); color: var(--red); }
+  100% { transform: scale(1); }
+}
+
+.round-info { text-align: center; }
+.game-title {
+  font-weight: 800;
+  font-size: clamp(12px, 1.1vw, 16px);
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.round-no {
+  font-weight: 700;
+  font-size: clamp(16px, 1.6vw, 24px);
+  color: var(--text);
+  margin-top: 4px;
+  white-space: nowrap;
+}
+
+.tools {
+  position: fixed;
+  top: clamp(12px, 2vh, 24px);
+  right: clamp(12px, 1.5vw, 24px);
+  display: flex;
+  gap: 8px;
+  z-index: 10;
+}
+
+.tool-btn {
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  background: var(--card);
+  color: var(--muted);
+  font-size: 16px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: color .2s, background .2s, border-color .2s;
+}
+.tool-btn:hover { color: var(--text); background: var(--card-strong); border-color: var(--muted); }
+.tool-btn.small { width: 44px; height: 44px; font-size: 18px; }
+
+/* ============ Сцена ============ */
+
+.stage {
+  flex: 1;
+  min-height: 0;
+  position: relative;
+}
+
+.screen {
+  position: absolute;
+  inset: 0;
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: clamp(10px, 2vh, 24px);
+}
+.screen.show { display: flex; animation: fadeIn .35s ease; }
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: none; }
+}
+
+/* ---------- Кнопки ---------- */
+
+.big-btn {
+  font-weight: 800;
+  font-size: clamp(20px, 2.2vw, 32px);
+  padding: 0.65em 1.5em;
+  border-radius: 999px;
+  border: 2px solid transparent;
+  color: var(--bg);
+  background: var(--gold);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5em;
+  transition: transform .15s, filter .15s, box-shadow .2s;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.3);
+}
+.big-btn:hover { transform: translateY(-2px); filter: brightness(1.08); }
+.big-btn:active { transform: translateY(1px); }
+.big-btn.green { background: var(--green); }
+.big-btn.gold { background: var(--gold); }
+.big-btn.ghost {
+  background: transparent;
+  color: var(--muted);
+  border-color: var(--line);
+  box-shadow: none;
+}
+.big-btn.ghost:hover { color: var(--text); border-color: var(--muted); }
+
+.act-btn {
+  font-weight: 800;
+  font-size: clamp(22px, 2.6vw, 38px);
+  padding: 0.55em 1.2em;
+  border-radius: 22px;
+  border: 3px solid currentColor;
+  background: transparent;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45em;
+  transition: transform .12s, background .15s;
+  min-width: 0;
+}
+.act-btn.ok { color: var(--green); background: rgba(91, 168, 140, 0.12); }
+.act-btn.skip { color: var(--red); background: rgba(199, 91, 91, 0.1); }
+.act-btn.ok:hover { background: rgba(91, 168, 140, 0.24); }
+.act-btn.skip:hover { background: rgba(199, 91, 91, 0.22); }
+.act-btn:active, .act-btn.flash { transform: scale(0.95); }
+.act-btn.ok.flash { background: rgba(91, 168, 140, 0.45); }
+.act-btn.skip.flash { background: rgba(199, 91, 91, 0.4); }
+
+/* ============ Настройки ============ */
+
+.hero-title {
+  margin: 0;
+  font-weight: 900;
+  font-size: clamp(36px, 5vw, 76px);
+  color: var(--gold);
+  line-height: 1.05;
+}
+.hero-title i { font-size: 0.8em; margin-right: 0.15em; }
+.hero-sub {
+  margin: 0;
+  max-width: 900px;
+  font-size: clamp(15px, 1.5vw, 22px);
+  color: var(--muted);
+  line-height: 1.45;
+}
+
+.setup-grid {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(8px, 1.4vh, 16px);
+  width: min(920px, 100%);
+  padding: clamp(14px, 2.2vh, 26px) clamp(16px, 2.4vw, 36px);
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 22px;
+}
+
+.setup-teams {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+.field {
+  --c: var(--gold);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  text-align: left;
+}
+.field.t1 { --c: var(--teal); }
+.field span {
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--c);
+}
+.field input {
+  font-family: inherit;
+  font-weight: 700;
+  font-size: clamp(16px, 1.6vw, 22px);
+  color: var(--text);
+  background: rgba(0, 0, 0, 0.2);
+  border: 2px solid var(--line);
+  border-radius: 12px;
+  padding: 10px 14px;
+  outline: none;
+  width: 100%;
+}
+.field input:focus { border-color: var(--c); }
+
+.setup-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+.setup-label {
+  font-weight: 700;
+  font-size: clamp(15px, 1.4vw, 20px);
+  color: var(--text);
+}
+
+.seg {
+  display: inline-flex;
+  background: rgba(0, 0, 0, 0.22);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 4px;
+  gap: 2px;
+  flex-wrap: wrap;
+}
+.seg button {
+  font-weight: 700;
+  font-size: clamp(13px, 1.25vw, 18px);
+  padding: 7px 16px;
+  border-radius: 999px;
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  transition: background .2s, color .2s;
+}
+.seg button:hover { color: var(--text); }
+.seg button.on { background: var(--gold); color: var(--bg); }
+
+.deck-info {
+  margin: 0;
+  font-size: 14px;
+  color: var(--muted);
+}
+
+/* ============ Заставка ============ */
+
+.ready-kicker {
+  margin: 0;
+  font-weight: 800;
+  font-size: clamp(18px, 2vw, 28px);
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.ready-team {
+  margin: 0;
+  font-weight: 900;
+  font-size: clamp(60px, 9vw, 150px);
+  line-height: 1;
+  color: var(--team);
+  text-shadow: 0 0 60px color-mix(in srgb, var(--team) 35%, transparent);
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+.ready-call {
+  margin: 0;
+  font-weight: 800;
+  font-size: clamp(26px, 3.4vw, 52px);
+  color: var(--text);
+}
+.ready-call i { color: var(--team); margin-right: 0.2em; }
+.ready-hint {
+  margin: 0 0 clamp(6px, 2vh, 24px);
+  font-size: clamp(15px, 1.4vw, 20px);
+  color: var(--muted);
+}
+
+/* ============ Раунд ============ */
+
+#screen-play { justify-content: space-between; gap: clamp(6px, 1.5vh, 16px); }
+
+.timer {
+  position: relative;
+  width: clamp(130px, 22vh, 230px);
+  height: clamp(130px, 22vh, 230px);
+  flex-shrink: 0;
+}
+.timer-ring { width: 100%; height: 100%; transform: rotate(-90deg); }
+.ring-bg { fill: none; stroke: rgba(255, 255, 255, 0.07); stroke-width: 9; }
+.ring-fg {
+  fill: none;
+  stroke: var(--team);
+  stroke-width: 9;
+  stroke-linecap: round;
+  stroke-dasharray: 339.29;
+  stroke-dashoffset: 0;
+  transition: stroke .3s;
+}
+.timer-num {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 900;
+  font-size: clamp(56px, 10vh, 108px);
+  font-variant-numeric: tabular-nums;
+  color: var(--text);
+}
+.timer.danger .ring-fg { stroke: var(--red); }
+.timer.danger .timer-num { color: var(--red); animation: pulse 1s ease-in-out infinite; }
+.timer.danger { filter: drop-shadow(0 0 24px rgba(199, 91, 91, 0.45)); }
+@keyframes pulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.18); }
+}
+.timer.paused .timer-num { color: var(--muted); animation: none; }
+
+.word-wrap {
+  position: relative;
+  flex: 1;
+  width: 100%;
+  min-height: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.word {
+  font-weight: 900;
+  font-size: clamp(64px, 11vw, 190px);
+  line-height: 1.05;
+  color: var(--text);
+  max-width: 100%;
+  overflow-wrap: break-word;
+  hyphens: manual;
+  text-shadow: 0 6px 40px rgba(0, 0, 0, 0.35);
+}
+.word.len-m { font-size: clamp(56px, 8.5vw, 150px); }
+.word.len-l { font-size: clamp(48px, 6.6vw, 118px); }
+.word.pop { animation: pop .35s cubic-bezier(.2, 1.4, .4, 1); }
+@keyframes pop {
+  from { opacity: 0; transform: scale(0.7) translateY(20px); }
+  to { opacity: 1; transform: none; }
+}
+.word.out-ok { animation: outOk .22s ease forwards; }
+.word.out-skip { animation: outSkip .22s ease forwards; }
+@keyframes outOk { to { opacity: 0; transform: translateY(-50px) scale(0.9); color: var(--green); } }
+@keyframes outSkip { to { opacity: 0; transform: translateX(-80px) scale(0.9); color: var(--red); } }
+
+.pause-veil {
+  position: absolute;
+  inset: 0;
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background: rgba(10, 20, 34, 0.98);
+  backdrop-filter: blur(14px);
+  border-radius: 28px;
+  color: var(--muted);
+}
+.pause-veil i { font-size: clamp(40px, 6vw, 80px); color: var(--gold); }
+.pause-veil span { font-weight: 900; font-size: clamp(40px, 6vw, 90px); color: var(--text); }
+.pause-veil small { font-size: clamp(14px, 1.4vw, 20px); }
+.paused .pause-veil { display: flex; }
+
+.play-actions {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: clamp(12px, 2vw, 32px);
+}
+.play-actions .skip { justify-self: start; }
+.play-actions .ok { justify-self: end; }
+
+.tally {
+  display: flex;
+  align-items: center;
+  gap: clamp(12px, 1.6vw, 24px);
+  font-size: clamp(20px, 2vw, 30px);
+  font-weight: 800;
+}
+.tally-ok { color: var(--green); }
+.tally-skip { color: var(--red); }
+
+/* ============ Последнее слово ============ */
+
+.last-kicker {
+  margin: 0;
+  font-weight: 800;
+  font-size: clamp(24px, 3vw, 44px);
+  color: var(--red);
+  letter-spacing: 0.04em;
+}
+.last-kicker i { animation: ring 0.6s ease-in-out 3; display: inline-block; }
+@keyframes ring {
+  0%, 100% { transform: rotate(0); }
+  25% { transform: rotate(-18deg); }
+  75% { transform: rotate(18deg); }
+}
+.word.last { opacity: 0.95; }
+.last-q {
+  margin: 0;
+  font-weight: 700;
+  font-size: clamp(22px, 2.6vw, 40px);
+  color: var(--gold);
+}
+.last-actions { display: flex; gap: clamp(16px, 3vw, 48px); flex-wrap: wrap; justify-content: center; }
+
+/* ============ Итог раунда ============ */
+
+#screen-summary { justify-content: flex-start; padding-top: clamp(4px, 1vh, 12px); }
+
+.summary-title {
+  margin: 0;
+  font-weight: 900;
+  font-size: clamp(30px, 4vw, 60px);
+  color: var(--team);
+}
+.summary-title .plus { color: var(--text); }
+.summary-hint { margin: 0; font-size: clamp(13px, 1.2vw, 18px); color: var(--muted); }
+
+.word-list {
+  flex: 1;
+  min-height: 0;
+  width: min(1200px, 100%);
+  overflow-y: auto;
+  display: flex;
+  flex-wrap: wrap;
+  align-content: flex-start;
+  justify-content: center;
+  gap: clamp(8px, 1.2vw, 14px);
+  padding: 6px;
+}
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5em;
+  font-weight: 700;
+  font-size: clamp(18px, 1.9vw, 28px);
+  padding: 0.4em 0.9em;
+  border-radius: 999px;
+  border: 2px solid;
+  transition: background .2s, color .2s, border-color .2s, transform .1s;
+  user-select: none;
+}
+.chip:active { transform: scale(0.96); }
+.chip.ok { color: var(--green); border-color: var(--green); background: rgba(91, 168, 140, 0.13); }
+.chip.no { color: var(--red); border-color: rgba(199, 91, 91, 0.7); background: rgba(199, 91, 91, 0.08); }
+.chip.no .w { text-decoration: line-through; text-decoration-thickness: 2px; opacity: 0.85; }
+.chip .tag {
+  font-size: 0.55em;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.empty-list { font-size: clamp(18px, 2vw, 28px); color: var(--muted); margin-top: 4vh; }
+
+.summary-actions {
+  display: flex;
+  gap: 18px;
+  flex-wrap: wrap;
+  justify-content: center;
+  padding-bottom: 4px;
+}
+
+/* ============ Итог игры ============ */
+
+.trophy {
+  font-size: clamp(70px, 11vh, 130px);
+  color: var(--gold);
+  filter: drop-shadow(0 0 40px rgba(212, 168, 67, 0.5));
+  animation: float 3s ease-in-out infinite;
+}
+@keyframes float {
+  0%, 100% { transform: translateY(0) rotate(-4deg); }
+  50% { transform: translateY(-12px) rotate(4deg); }
+}
+.over-kicker {
+  margin: 0;
+  font-weight: 800;
+  font-size: clamp(18px, 2vw, 28px);
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.over-winner {
+  margin: 0;
+  font-weight: 900;
+  font-size: clamp(54px, 8vw, 130px);
+  line-height: 1;
+  color: var(--team);
+  overflow-wrap: anywhere;
+}
+.over-scores { display: flex; gap: clamp(16px, 3vw, 48px); flex-wrap: wrap; justify-content: center; }
+.over-score {
+  --c: var(--gold);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  min-width: 220px;
+  padding: 14px 28px;
+  border-radius: 20px;
+  background: var(--card);
+  border: 2px solid color-mix(in srgb, var(--c) 45%, transparent);
+}
+.over-score.t1 { --c: var(--teal); }
+.over-score.win { border-color: var(--c); box-shadow: 0 0 36px color-mix(in srgb, var(--c) 30%, transparent); }
+.over-score .n { font-weight: 700; font-size: clamp(16px, 1.6vw, 24px); color: var(--c); }
+.over-score .s { font-weight: 900; font-size: clamp(44px, 6vw, 84px); line-height: 1; }
+.over-stats { margin: 0; font-size: clamp(14px, 1.3vw, 19px); color: var(--muted); }
+
+.confetti {
+  position: fixed;
+  top: -20px;
+  width: 12px;
+  height: 18px;
+  border-radius: 3px;
+  pointer-events: none;
+  z-index: 5;
+  animation: fall linear forwards;
+}
+@keyframes fall {
+  to { transform: translateY(110vh) rotate(720deg); opacity: 0.9; }
+}
+
+/* ============ Подсказка клавиш ============ */
+
+.hotkeys {
+  text-align: center;
+  font-size: clamp(11px, 1vw, 14px);
+  color: var(--muted);
+  opacity: 0.75;
+  min-height: 1.2em;
+}
+.hotkeys b { color: var(--text); font-weight: 700; }
+
+/* ============ Адаптив ============ */
+
+@media (max-width: 900px) {
+  .topbar { padding-right: 0; padding-top: 48px; grid-template-columns: 1fr 1fr; }
+  .round-info { grid-column: 1 / -1; grid-row: 1; }
+  .setup-teams { grid-template-columns: 1fr; }
+  .play-actions { grid-template-columns: 1fr 1fr; }
+  .tally { grid-column: 1 / -1; grid-row: 1; justify-content: center; }
+  html, body { overflow: auto; }
+  .app { height: auto; min-height: 100vh; }
+  .stage { min-height: 0; }
+  .screen { position: static; padding: 8px 0 16px; }
+  #screen-play { min-height: 70vh; }
+}
+
+@media (max-height: 600px) {
+  .hero-sub { display: none; }
+  .ready-hint { display: none; }
+}

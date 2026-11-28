@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Объясни за минуту</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800;900&display=swap">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app" id="app">
+
+    <!-- ===== Табло ===== -->
+    <header class="topbar" id="topbar">
+      <div class="team-card t0" data-team="0">
+        <span class="team-name" data-team="0" title="Кликни, чтобы переименовать">Команда 1</span>
+        <span class="team-score" id="score-0">0</span>
+      </div>
+
+      <div class="round-info">
+        <div class="game-title">Объясни за минуту</div>
+        <div class="round-no" id="round-no"></div>
+      </div>
+
+      <div class="team-card t1" data-team="1">
+        <span class="team-score" id="score-1">0</span>
+        <span class="team-name" data-team="1" title="Кликни, чтобы переименовать">Команда 2</span>
+      </div>
+    </header>
+
+    <div class="tools">
+      <button class="tool-btn" id="btn-sound" title="Звук (M)"><i class="fa-solid fa-volume-high"></i></button>
+      <button class="tool-btn" id="btn-full" title="Во весь экран (F)"><i class="fa-solid fa-expand"></i></button>
+      <button class="tool-btn" id="btn-reset" title="Сбросить игру"><i class="fa-solid fa-rotate-left"></i></button>
+    </div>
+
+    <main class="stage">
+
+      <!-- ===== Настройки ===== -->
+      <section class="screen" id="screen-setup">
+        <h1 class="hero-title"><i class="fa-solid fa-comments"></i> Объясни за минуту</h1>
+        <p class="hero-sub">Объясняющий стоит лицом к экрану и объясняет слово своей команде &ndash; не называя его и однокоренных.</p>
+
+        <div class="setup-grid">
+          <div class="setup-teams">
+            <label class="field t0">
+              <span>Команда 1</span>
+              <input type="text" id="name-0" maxlength="24" value="Команда 1">
+            </label>
+            <label class="field t1">
+              <span>Команда 2</span>
+              <input type="text" id="name-1" maxlength="24" value="Команда 2">
+            </label>
+          </div>
+
+          <div class="setup-row">
+            <span class="setup-label">Раунд</span>
+            <div class="seg" data-setting="duration">
+              <button data-value="30">30 с</button>
+              <button data-value="45">45 с</button>
+              <button data-value="60">60 с</button>
+              <button data-value="90">90 с</button>
+            </div>
+          </div>
+
+          <div class="setup-row">
+            <span class="setup-label">Раундов на команду</span>
+            <div class="seg" data-setting="roundsPerTeam">
+              <button data-value="3">3</button>
+              <button data-value="4">4</button>
+              <button data-value="5">5</button>
+              <button data-value="6">6</button>
+            </div>
+          </div>
+
+          <div class="setup-row">
+            <span class="setup-label">Слова</span>
+            <div class="seg" data-setting="level">
+              <button data-value="all">Все</button>
+              <button data-value="easy">Лёгкие</button>
+              <button data-value="medium">Средние</button>
+              <button data-value="hard">Сложные</button>
+            </div>
+          </div>
+
+          <div class="setup-row">
+            <span class="setup-label">Пропуск</span>
+            <div class="seg" data-setting="skipPenalty">
+              <button data-value="0">0 очков</button>
+              <button data-value="1">&minus;1 очко</button>
+            </div>
+          </div>
+        </div>
+
+        <button class="big-btn gold" id="btn-begin"><i class="fa-solid fa-play"></i> Начать игру <kbd>Enter</kbd></button>
+        <p class="deck-info" id="deck-info"></p>
+      </section>
+
+      <!-- ===== Заставка перед раундом ===== -->
+      <section class="screen" id="screen-ready">
+        <p class="ready-kicker">Ход</p>
+        <h1 class="ready-team" id="ready-team">Команда 1</h1>
+        <p class="ready-call"><i class="fa-solid fa-person-chalkboard"></i> Объясняющий &ndash; к экрану!</p>
+        <p class="ready-hint">Команда &ndash; на экран не подглядываем, только слушаем объясняющего!</p>
+        <button class="big-btn green" id="btn-start"><i class="fa-solid fa-play"></i> Старт <kbd>Enter</kbd></button>
+      </section>
+
+      <!-- ===== Раунд ===== -->
+      <section class="screen" id="screen-play">
+        <div class="timer" id="timer">
+          <svg viewBox="0 0 120 120" class="timer-ring" aria-hidden="true">
+            <circle cx="60" cy="60" r="54" class="ring-bg"></circle>
+            <circle cx="60" cy="60" r="54" class="ring-fg" id="ring-fg"></circle>
+          </svg>
+          <span class="timer-num" id="timer-num">60</span>
+        </div>
+
+        <div class="word-wrap">
+          <div class="word" id="word">слово</div>
+          <div class="pause-veil" id="pause-veil">
+            <i class="fa-solid fa-pause"></i>
+            <span>Пауза</span>
+            <small>P &ndash; продолжить</small>
+          </div>
+        </div>
+
+        <div class="play-actions">
+          <button class="act-btn skip" id="btn-skip"><i class="fa-solid fa-xmark"></i> Пропуск <kbd>&larr;</kbd></button>
+          <div class="tally">
+            <span class="tally-ok"><i class="fa-solid fa-check"></i> <b id="tally-ok">0</b></span>
+            <span class="tally-skip"><i class="fa-solid fa-xmark"></i> <b id="tally-skip">0</b></span>
+            <button class="tool-btn small" id="btn-pause" title="Пауза (P)"><i class="fa-solid fa-pause"></i></button>
+          </div>
+          <button class="act-btn ok" id="btn-ok"><i class="fa-solid fa-check"></i> Угадали <kbd>Space</kbd></button>
+        </div>
+      </section>
+
+      <!-- ===== Последнее слово ===== -->
+      <section class="screen" id="screen-last">
+        <p class="last-kicker"><i class="fa-solid fa-bell"></i> Время вышло!</p>
+        <div class="word last" id="last-word">слово</div>
+        <p class="last-q">Последнее слово &ndash; угадали?</p>
+        <div class="last-actions">
+          <button class="act-btn skip" id="btn-last-no"><i class="fa-solid fa-xmark"></i> Нет <kbd>&larr;</kbd></button>
+          <button class="act-btn ok" id="btn-last-yes"><i class="fa-solid fa-check"></i> Да <kbd>&rarr;</kbd></button>
+        </div>
+      </section>
+
+      <!-- ===== Итог раунда ===== -->
+      <section class="screen" id="screen-summary">
+        <h2 class="summary-title" id="summary-title">Итог раунда</h2>
+        <p class="summary-hint">Кликни по слову, чтобы исправить отметку</p>
+        <div class="word-list" id="word-list"></div>
+        <div class="summary-actions">
+          <button class="big-btn ghost" id="btn-finish"><i class="fa-solid fa-flag-checkered"></i> Завершить игру</button>
+          <button class="big-btn gold" id="btn-next"><span id="btn-next-label">Следующий ход</span> <kbd>Enter</kbd></button>
+        </div>
+      </section>
+
+      <!-- ===== Итог игры ===== -->
+      <section class="screen" id="screen-over">
+        <div class="trophy"><i class="fa-solid fa-trophy"></i></div>
+        <p class="over-kicker" id="over-kicker">Победила</p>
+        <h1 class="over-winner" id="over-winner">Команда 1</h1>
+        <div class="over-scores">
+          <div class="over-score t0"><span class="n" id="over-name-0">Команда 1</span><span class="s" id="over-score-0">0</span></div>
+          <div class="over-score t1"><span class="n" id="over-name-1">Команда 2</span><span class="s" id="over-score-1">0</span></div>
+        </div>
+        <p class="over-stats" id="over-stats"></p>
+        <button class="big-btn gold" id="btn-new"><i class="fa-solid fa-rotate"></i> Новая игра</button>
+      </section>
+
+    </main>
+
+    <footer class="hotkeys" id="hotkeys"></footer>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

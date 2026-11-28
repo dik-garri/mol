@@ -36,6 +36,7 @@
 | Молитва за гонимую церковь – кратко (7 слайдов) | [presentations/gonimye-strany/kratko.html](presentations/gonimye-strany/kratko.html) |
 | Большой ужин – Луки 14:15–24 (разбор, общее собрание) | [presentations/luki-14-15-24/](presentations/luki-14-15-24/) |
 | Библейская викторина (2 команды, табло и таймер) | [presentations/bibleyskaya-viktorina/](presentations/bibleyskaya-viktorina/) |
+| Изначальное Слово (Ин. 1:1–5) | [presentations/iznachalnoe-slovo/](presentations/iznachalnoe-slovo/) |
 
 ## Проповеди
 

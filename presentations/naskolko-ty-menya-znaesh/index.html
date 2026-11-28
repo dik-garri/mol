@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Насколько ты меня знаешь?</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800;900&display=swap">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <canvas id="snow" class="snow" aria-hidden="true"></canvas>
+
+  <!-- ============ СТАРТ ============ -->
+  <section id="screen-start" class="screen active" aria-label="Старт">
+    <div class="start-wrap">
+      <div class="eyebrow">Рождественская встреча семей</div>
+      <div class="hero-emoji" aria-hidden="true">💑</div>
+      <h1 class="hero-title">Насколько ты меня знаешь?</h1>
+      <div class="rule-line"></div>
+      <ol class="rules">
+        <li>На экране – вопрос <b class="c-m">о муже</b> или <b class="c-w">о жене</b> и 4 варианта ответа</li>
+        <li>По команде оба супруга одновременно показывают пальцами цифру: тот, о ком вопрос, – свой честный ответ, второй – угадывает</li>
+        <li>Совпало – паре очко. Очки считайте на своём листке</li>
+      </ol>
+      <button type="button" id="btn-start" class="btn-primary">Начать <span id="start-count" class="btn-sub"></span></button>
+      <div class="keys-hint">
+        <kbd>Space</kbd>/<kbd>→</kbd> дальше · <kbd>←</kbd> назад · <kbd>F</kbd> полный экран
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ ИГРА ============ -->
+  <section id="screen-game" class="screen" aria-label="Игра">
+    <header class="topbar">
+      <div class="counter" id="counter">Вопрос 1 из 36</div>
+      <div class="progress"><div class="progress-fill" id="progress-fill"></div></div>
+      <div class="top-actions">
+        <button type="button" class="icon-btn" id="btn-fs" title="Полный экран (F)" aria-label="Полный экран">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5" fill="none"/></svg>
+        </button>
+        <button type="button" class="icon-btn" id="btn-home" title="В начало" aria-label="В начало">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7M6 9.5V20h4.5v-6h3v6H18V9.5" fill="none"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <main class="stage" id="stage">
+      <div class="q-card" id="q-card">
+        <div class="q-who" id="q-who"></div>
+        <div class="q-hint" id="q-hint"></div>
+        <div class="q-text" id="q-text"></div>
+        <ol class="options" id="options"></ol>
+      </div>
+    </main>
+
+    <footer class="bottombar">
+      <button type="button" class="btn-ghost" id="btn-prev">← Назад</button>
+      <button type="button" class="btn-primary" id="btn-next">Дальше <kbd>Space</kbd></button>
+    </footer>
+  </section>
+
+  <!-- ============ КОНЕЦ ============ -->
+  <section id="screen-end" class="screen" aria-label="Конец">
+    <div class="end-wrap">
+      <div class="hero-emoji" aria-hidden="true">🎄</div>
+      <h1 class="hero-title">Считаем очки!</h1>
+      <div class="rule-line"></div>
+      <p class="end-sub" id="end-sub">Сыграли 36 вопросов</p>
+      <div class="end-actions">
+        <button type="button" class="btn-ghost" id="btn-back">← К последнему вопросу</button>
+        <button type="button" class="btn-primary" id="btn-tostart">В начало</button>
+      </div>
+    </div>
+  </section>
+
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Кто из вас?</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800;900&display=swap">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <canvas id="snow" class="snow" aria-hidden="true"></canvas>
+
+  <!-- ============ СТАРТ ============ -->
+  <section id="screen-start" class="screen active" aria-label="Старт">
+    <div class="start-wrap">
+      <div class="start-hero">
+        <div class="eyebrow">Рождественская встреча семей</div>
+        <div class="hero-emoji" aria-hidden="true">👉</div>
+        <h1 class="hero-title">Кто из вас?</h1>
+        <div class="rule-line"></div>
+        <ol class="rules">
+          <li>На экране – вопрос «Кто из вас скорее…»</li>
+          <li>На счёт «3 – 2 – 1» муж и жена одновременно показывают пальцем: на себя или на супруга</li>
+          <li>Не совпало? Расскажите, почему так думаете!</li>
+        </ol>
+      </div>
+
+      <div class="start-panel">
+        <div class="panel-block">
+          <div class="panel-label">Категории</div>
+          <div id="categories" class="chips"></div>
+        </div>
+
+        <div class="panel-block">
+          <div class="panel-label">Вопросов в раунде</div>
+          <div id="round-size" class="chips chips-small">
+            <button type="button" class="chip-btn" data-size="10">10</button>
+            <button type="button" class="chip-btn" data-size="20">20</button>
+            <button type="button" class="chip-btn" data-size="30">30</button>
+            <button type="button" class="chip-btn" data-size="0">Все</button>
+          </div>
+        </div>
+
+        <details class="panel-block custom-block" id="custom-details">
+          <summary>Свои вопросы <span id="custom-count" class="muted"></span></summary>
+          <textarea id="custom-input" rows="4" spellcheck="true"
+            placeholder="По одному на строку, только окончание:&#10;…первым съест мандарины из подарка?&#10;…уснёт во время семейного фильма?"></textarea>
+          <div class="hint-small">Сохраняются в этом браузере. Начало «Кто из вас скорее» писать не нужно.</div>
+        </details>
+
+        <button type="button" id="btn-start" class="btn-primary">
+          Начать <span id="start-count" class="btn-sub"></span>
+        </button>
+        <div id="start-warn" class="warn" hidden>Выберите хотя бы одну категорию</div>
+        <div class="keys-hint">
+          <kbd>Space</kbd>/<kbd>→</kbd> дальше · <kbd>←</kbd> назад · <kbd>Enter</kbd> отсчёт · <kbd>F</kbd> полный экран · <kbd>M</kbd> звук
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ ИГРА ============ -->
+  <section id="screen-game" class="screen" aria-label="Игра">
+    <header class="topbar">
+      <div class="counter" id="counter">Вопрос 1 из 20</div>
+      <div class="progress"><div class="progress-fill" id="progress-fill"></div></div>
+      <div class="top-actions">
+        <button type="button" class="icon-btn" id="btn-sound" title="Звук (M)" aria-label="Звук">
+          <svg class="ico-on" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16 8.5a4.5 4.5 0 0 1 0 7" fill="none"/><path d="M18.5 6a8 8 0 0 1 0 12" fill="none"/></svg>
+          <svg class="ico-off" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16.5 9.5l5 5M21.5 9.5l-5 5" fill="none"/></svg>
+        </button>
+        <button type="button" class="icon-btn" id="btn-fs" title="Полный экран (F)" aria-label="Полный экран">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5" fill="none"/></svg>
+        </button>
+        <button type="button" class="icon-btn" id="btn-home" title="В начало" aria-label="В начало">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7M6 9.5V20h4.5v-6h3v6H18V9.5" fill="none"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <main class="stage" id="stage">
+      <div class="q-card" id="q-card">
+        <div class="q-cat" id="q-cat"></div>
+        <div class="q-lead">Кто из вас скорее…</div>
+        <div class="q-box" id="q-box">
+          <div class="q-text" id="q-text"></div>
+        </div>
+      </div>
+
+      <div class="show-block" id="show-block" aria-live="polite">
+        <div class="show-hand" aria-hidden="true">👉</div>
+        <div class="show-word">ПОКАЗЫВАЙ!</div>
+      </div>
+    </main>
+
+    <footer class="bottombar">
+      <div class="phase-q" id="bar-q">
+        <button type="button" class="btn-primary btn-vote" id="btn-vote">3-2-1! <kbd>Enter</kbd></button>
+      </div>
+      <div class="phase-show" id="bar-show">
+        <span class="host-hint">У кого не совпало? Расскажите!</span>
+        <button type="button" class="btn-ghost" id="btn-next">Дальше <kbd>Space</kbd></button>
+      </div>
+    </footer>
+  </section>
+
+  <!-- ============ ОТСЧЁТ ============ -->
+  <div id="countdown" class="countdown" aria-live="assertive" hidden>
+    <div class="cd-ring" id="cd-ring"></div>
+    <div class="cd-num" id="cd-num">3</div>
+  </div>
+
+  <!-- ============ КОНЕЦ ============ -->
+  <section id="screen-end" class="screen" aria-label="Конец">
+    <div class="end-wrap">
+      <div class="hero-emoji" aria-hidden="true">🎄</div>
+      <h1 class="hero-title">Конец</h1>
+      <div class="rule-line"></div>
+      <p class="end-sub" id="end-sub">Вопросы закончились</p>
+      <div class="end-actions">
+        <button type="button" class="btn-primary" id="btn-again">Ещё раунд</button>
+        <button type="button" class="btn-ghost" id="btn-tostart">В начало</button>
+      </div>
+      <div class="keys-hint"><kbd>Enter</kbd> ещё раунд · <kbd>←</kbd> к последнему вопросу</div>
+    </div>
+  </section>
+
+  <script src="app.js"></script>
+</body>
+</html>

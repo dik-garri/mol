@@ -320,36 +320,6 @@
 }
 
 /* ===========================================
-   CUSTOM: Recap table (fill the blanks)
-   =========================================== */
-
-.recap-row {
-  display: grid;
-  grid-template-columns: 1fr 1.25fr;
-  gap: 24px;
-  align-items: baseline;
-  padding: 14px 0;
-  border-bottom: 1px dashed var(--line-color);
-}
-
-.recap-row p {
-  margin: 0;
-  font-size: 20pt;
-}
-
-.recap-row .ans {
-  color: var(--primary-color);
-  font-weight: 600;
-}
-
-.recap-row .ref {
-  color: var(--muted-color);
-  font-weight: 400;
-  font-size: 14pt;
-  margin-left: 8px;
-}
-
-/* ===========================================
    CUSTOM: Conclusion panel (Вывод)
    =========================================== */
 

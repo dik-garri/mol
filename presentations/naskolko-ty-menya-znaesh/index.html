@@ -7,7 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800;900&display=swap">
-  <link rel="stylesheet" href="styles.css?v=2">
+  <link rel="stylesheet" href="styles.css?v=3">
 </head>
 <body>
 
@@ -37,13 +37,31 @@
       <h1 class="hero-title">Насколько ты меня знаешь?</h1>
       <div class="rule-line"></div>
       <ol class="rules">
-        <li>На экране – вопрос <b class="c-m">о муже</b> или <b class="c-w">о жене</b> и 4 варианта ответа</li>
-        <li>По команде оба супруга одновременно показывают пальцами цифру: тот, о ком вопрос, – свой честный ответ, второй – угадывает</li>
-        <li>Совпало – паре очко. Очки считайте на своём листке</li>
+        <li>Три пары по очереди выходят на сцену – у каждой 10 вопросов</li>
+        <li>На экране – вопрос <b class="c-m">о муже</b> или <b class="c-w">о жене</b> и 4 варианта. Оба супруга одновременно показывают пальцами цифру: тот, о ком вопрос, – свой честный ответ, второй – угадывает</li>
+        <li>Совпало – паре очко. Побеждает пара, которая знает друг друга лучше всех</li>
       </ol>
-      <button type="button" id="btn-start" class="btn-primary">Начать <span id="start-count" class="btn-sub"></span></button>
+      <div class="start-actions">
+        <button type="button" id="btn-start" class="btn-primary">Начать игру</button>
+        <button type="button" id="btn-new" class="btn-ghost" hidden>Новая игра</button>
+      </div>
       <div class="keys-hint">
-        <kbd>Space</kbd>/<kbd>→</kbd> дальше · <kbd>←</kbd> назад · <kbd>F</kbd> полный экран
+        <kbd>↑</kbd> совпало · <kbd>↓</kbd> не совпало · <kbd>Space</kbd>/<kbd>→</kbd> дальше · <kbd>←</kbd> назад · <kbd>Z</kbd> из запаса · <kbd>F</kbd> полный экран
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ ВЫХОД ПАРЫ / ПЕРЕРЫВ ============ -->
+  <section id="screen-intro" class="screen" aria-label="Выходит пара">
+    <div class="intro-wrap">
+      <p class="intro-prev" id="intro-prev"></p>
+      <div class="eyebrow">На сцену выходит</div>
+      <h1 class="intro-title" id="intro-title">Пара 1</h1>
+      <div class="rule-line"></div>
+      <div class="board board-big" id="intro-board"></div>
+      <div class="start-actions">
+        <button type="button" class="btn-ghost" id="btn-intro-back">← Назад</button>
+        <button type="button" class="btn-primary" id="btn-intro-go">Поехали! <kbd>Space</kbd></button>
       </div>
     </div>
   </section>
@@ -51,8 +69,9 @@
   <!-- ============ ИГРА ============ -->
   <section id="screen-game" class="screen" aria-label="Игра">
     <header class="topbar">
-      <div class="counter" id="counter">Вопрос 1 из 36</div>
+      <div class="counter" id="counter">Пара 1 · вопрос 1 из 10</div>
       <div class="progress"><div class="progress-fill" id="progress-fill"></div></div>
+      <div class="board board-mini" id="board"></div>
       <div class="top-actions">
         <button type="button" class="icon-btn" id="btn-fs" title="Полный экран (F)" aria-label="Полный экран">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5" fill="none"/></svg>
@@ -70,21 +89,25 @@
         <div class="q-text" id="q-text"></div>
         <ol class="options" id="options"></ol>
       </div>
+      <div class="stamp" id="stamp" hidden></div>
     </main>
 
     <footer class="bottombar">
-      <button type="button" class="btn-ghost" id="btn-prev">← Назад</button>
-      <button type="button" class="btn-primary" id="btn-next">Дальше <kbd>Space</kbd></button>
+      <button type="button" class="btn-ghost" id="btn-prev" title="Назад (←)">←</button>
+      <button type="button" class="btn-mark yes" id="btn-yes">✓ Совпало <kbd>↑</kbd></button>
+      <button type="button" class="btn-mark no" id="btn-no">✗ Не совпало <kbd>↓</kbd></button>
+      <button type="button" class="btn-ghost" id="btn-next">Дальше <kbd>Space</kbd></button>
+      <button type="button" class="btn-ghost btn-reserve" id="btn-reserve" title="Заменить вопрос запасным (Z)">⟳ Из запаса <span id="reserve-n" class="muted"></span></button>
     </footer>
   </section>
 
-  <!-- ============ КОНЕЦ ============ -->
-  <section id="screen-end" class="screen" aria-label="Конец">
+  <!-- ============ ИТОГИ ============ -->
+  <section id="screen-end" class="screen" aria-label="Итоги">
     <div class="end-wrap">
       <div class="hero-emoji" aria-hidden="true">🎄</div>
-      <h1 class="hero-title">Считаем очки!</h1>
+      <h1 class="hero-title" id="end-title">Итоги</h1>
       <div class="rule-line"></div>
-      <p class="end-sub" id="end-sub">Сыграли 36 вопросов</p>
+      <div class="board board-big" id="end-board"></div>
       <div class="end-actions">
         <button type="button" class="btn-ghost" id="btn-back">← К последнему вопросу</button>
         <button type="button" class="btn-primary" id="btn-tostart">В начало</button>
@@ -92,6 +115,6 @@
     </div>
   </section>
 
-  <script src="app.js"></script>
+  <script src="app.js?v=3"></script>
 </body>
 </html>

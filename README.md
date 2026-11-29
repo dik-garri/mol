@@ -39,7 +39,7 @@
 | Изначальное Слово (Ин. 1:1–5) | [presentations/iznachalnoe-slovo/](presentations/iznachalnoe-slovo/) |
 | Объясни за минуту (игра, 2 команды) | [presentations/obyasni-za-minutu/](presentations/obyasni-za-minutu/) |
 | Кто из нас? (игра для всей группы) | [presentations/kto-iz-nas/](presentations/kto-iz-nas/) |
-| Насколько ты меня знаешь? (игра для семейных пар, Рождество) | [presentations/naskolko-ty-menya-znaesh/](presentations/naskolko-ty-menya-znaesh/) |
+| Насколько ты меня знаешь? (игра для 3 семейных пар на сцене, Рождество) | [presentations/naskolko-ty-menya-znaesh/](presentations/naskolko-ty-menya-znaesh/) |
 | Кто из вас? (игра для семейных пар, Рождество) | [presentations/kto-iz-vas/](presentations/kto-iz-vas/) |
 
 ## Проповеди

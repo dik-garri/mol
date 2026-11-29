@@ -50,20 +50,28 @@
     w: { label: 'Вопрос о жене', icon: '👩', hint: 'Жена – свой ответ · Муж – угадывает' }
   };
 
-  var LS_INDEX = 'naskolko-index';
+  var COUPLES = 3;        // пар на сцене
+  var PER_SIDE = 5;       // вопросов о муже и о жене у каждой пары (итого 10)
+  var LS_GAME = 'naskolko-game-v2';
 
   function lsGet(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
   function lsSet(k, v) { try { localStorage.setItem(k, v); } catch (e) { /* ignore */ } }
+  function lsDel(k) { try { localStorage.removeItem(k); } catch (e) { /* ignore */ } }
 
   // ---------- Состояние ----------
-  var state = { screen: 'start', index: 0 };
+  // game = { couples: [{ qs: [индексы QUESTIONS], res: [true|false|null] }], reserve: [индексы], c, i }
+  var state = { screen: 'start', game: null };
 
   var $ = function (id) { return document.getElementById(id); };
   var el = {
-    start: $('screen-start'), game: $('screen-game'), end: $('screen-end'),
-    startCount: $('start-count'), counter: $('counter'), progress: $('progress-fill'),
+    start: $('screen-start'), intro: $('screen-intro'), game: $('screen-game'), end: $('screen-end'),
+    btnStart: $('btn-start'), btnNew: $('btn-new'),
+    introPrev: $('intro-prev'), introTitle: $('intro-title'), introBoard: $('intro-board'),
+    counter: $('counter'), progress: $('progress-fill'), board: $('board'),
     stage: $('stage'), card: $('q-card'), who: $('q-who'), hint: $('q-hint'),
-    text: $('q-text'), options: $('options'), endSub: $('end-sub')
+    text: $('q-text'), options: $('options'), stamp: $('stamp'),
+    btnYes: $('btn-yes'), btnNo: $('btn-no'), btnReserve: $('btn-reserve'), reserveN: $('reserve-n'),
+    endTitle: $('end-title'), endBoard: $('end-board')
   };
 
   function plural(n, one, few, many) {
@@ -76,43 +84,159 @@
   // Неразрывный пробел перед тире – чтобы строка не начиналась с «–»
   function nb(s) { return s.replace(/ –/g, ' –'); }
 
+  function shuffle(a) {
+    for (var i = a.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * (i + 1));
+      var t = a[i]; a[i] = a[j]; a[j] = t;
+    }
+    return a;
+  }
+
+  // ---------- Раздача вопросов ----------
+  // Каждой паре – случайные 5 вопросов о муже + 5 о жене (через один), остальное – в запас
+  function deal() {
+    var m = [], w = [];
+    QUESTIONS.forEach(function (q, idx) { (q.who === 'm' ? m : w).push(idx); });
+    shuffle(m); shuffle(w);
+    var couples = [];
+    for (var c = 0; c < COUPLES; c++) {
+      var qs = [];
+      for (var k = 0; k < PER_SIDE; k++) {
+        qs.push(m[c * PER_SIDE + k]);
+        qs.push(w[c * PER_SIDE + k]);
+      }
+      couples.push({ qs: qs, res: qs.map(function () { return null; }) });
+    }
+    var reserve = shuffle(m.slice(COUPLES * PER_SIDE).concat(w.slice(COUPLES * PER_SIDE)));
+    return { couples: couples, reserve: reserve, c: 0, i: 0 };
+  }
+
+  function save() { if (state.game) lsSet(LS_GAME, JSON.stringify(state.game)); }
+
+  function load() {
+    var g = null;
+    try { g = JSON.parse(lsGet(LS_GAME) || 'null'); } catch (e) { g = null; }
+    if (!g || !g.couples || g.couples.length !== COUPLES || !g.reserve) return null;
+    return g;
+  }
+
+  function score(c) {
+    return state.game.couples[c].res.filter(function (r) { return r === true; }).length;
+  }
+  function played(c) {
+    return state.game.couples[c].res.some(function (r) { return r !== null; });
+  }
+  function finished() {
+    var g = state.game;
+    return g.c === COUPLES - 1 && g.i === g.couples[g.c].qs.length - 1 && g.couples[g.c].res[g.i] !== null;
+  }
+
+  // ---------- Табло ----------
+  function renderBoard(box, opts) {
+    var g = state.game;
+    box.innerHTML = '';
+    var best = -1, winners = [];
+    if (opts.final) {
+      for (var k = 0; k < COUPLES; k++) best = Math.max(best, score(k));
+      for (var j = 0; j < COUPLES; j++) if (score(j) === best && best > 0) winners.push(j);
+    }
+    g.couples.forEach(function (cp, c) {
+      var t = document.createElement('div');
+      t.className = 'team';
+      if (opts.current === c) t.classList.add('current');
+      if (opts.final && winners.indexOf(c) >= 0) t.classList.add('winner');
+      var name = document.createElement('span');
+      name.className = 'team-name';
+      name.textContent = 'Пара ' + (c + 1);
+      var sc = document.createElement('span');
+      sc.className = 'team-score';
+      var upcoming = !played(c) && opts.current !== undefined && c > opts.current;
+      sc.textContent = upcoming ? '–' : score(c);
+      t.appendChild(name);
+      t.appendChild(sc);
+      if (opts.big) {
+        var of = document.createElement('span');
+        of.className = 'team-of';
+        of.textContent = upcoming ? 'ещё впереди' : 'из ' + cp.qs.length;
+        t.appendChild(of);
+      }
+      box.appendChild(t);
+    });
+    return winners;
+  }
+
   // ---------- Экраны ----------
   function showScreen(name) {
     state.screen = name;
     el.start.classList.toggle('active', name === 'start');
+    el.intro.classList.toggle('active', name === 'intro');
     el.game.classList.toggle('active', name === 'game');
     el.end.classList.toggle('active', name === 'end');
   }
 
-  function startGame() {
-    var saved = Number(lsGet(LS_INDEX));
-    state.index = saved > 0 && saved < QUESTIONS.length ? saved : 0;
-    showScreen('game');
-    render('fwd');
+  function updateStart() {
+    var g = load();
+    var inProgress = g && g.couples.some(function (cp) { return cp.res.some(function (r) { return r !== null; }); });
+    el.btnStart.textContent = inProgress ? 'Продолжить игру' : 'Начать игру';
+    el.btnNew.hidden = !inProgress;
   }
 
   function goStart() { showScreen('start'); updateStart(); }
 
-  function goEnd() {
-    var n = QUESTIONS.length;
-    el.endSub.textContent = 'Сыграли ' + n + ' ' + plural(n, 'вопрос', 'вопроса', 'вопросов') + '. У какой пары больше всех совпадений?';
-    lsSet(LS_INDEX, '0');
-    showScreen('end');
+  function startOrResume() {
+    var g = load();
+    if (!g) { newGame(); return; }
+    state.game = g;
+    var cp = g.couples[g.c];
+    var any = cp.res.some(function (r) { return r !== null; });
+    if (finished()) goEnd();
+    else if (g.i === 0 && !any) goIntro(g.c);
+    else goGame(g.c, g.i);
   }
 
-  function updateStart() {
-    var saved = Number(lsGet(LS_INDEX));
-    var n = QUESTIONS.length;
-    el.startCount.textContent = saved > 0 && saved < n
-      ? '· продолжить с ' + (saved + 1) + '-го'
-      : '· ' + n + ' ' + plural(n, 'вопрос', 'вопроса', 'вопросов');
+  function newGame() {
+    state.game = deal();
+    save();
+    goIntro(0);
+  }
+
+  function goIntro(c) {
+    var g = state.game;
+    g.c = c; g.i = 0;
+    save();
+    if (c > 0) {
+      var s = score(c - 1), n = g.couples[c - 1].qs.length;
+      el.introPrev.textContent = 'Пара ' + c + ' угадала ' + s + ' из ' + n + '. Спасибо, аплодисменты!';
+      el.introPrev.hidden = false;
+    } else {
+      el.introPrev.hidden = true;
+    }
+    el.introTitle.textContent = 'Пара ' + (c + 1);
+    renderBoard(el.introBoard, { current: c, big: true });
+    showScreen('intro');
+  }
+
+  function goGame(c, i, dir) {
+    var g = state.game;
+    g.c = c; g.i = i;
+    save();
+    showScreen('game');
+    render(dir || 'fwd');
+  }
+
+  function goEnd() {
+    var winners = renderBoard(el.endBoard, { final: true, big: true });
+    if (winners.length === 1) el.endTitle.textContent = 'Победила пара ' + (winners[0] + 1) + '!';
+    else if (winners.length > 1) el.endTitle.textContent = 'Ничья: пары ' + winners.map(function (w) { return w + 1; }).join(' и ') + '!';
+    else el.endTitle.textContent = 'Итоги';
+    showScreen('end');
   }
 
   // ---------- Вопрос ----------
   function render(dir) {
-    var item = QUESTIONS[state.index];
+    var g = state.game, cp = g.couples[g.c];
+    var item = QUESTIONS[cp.qs[g.i]];
     var who = WHO[item.who];
-    lsSet(LS_INDEX, String(state.index));
 
     el.game.setAttribute('data-who', item.who);
     el.who.innerHTML = '<span class="who-icon" aria-hidden="true">' + who.icon + '</span>' + who.label;
@@ -133,14 +257,59 @@
       el.options.appendChild(li);
     });
 
-    var total = QUESTIONS.length;
-    el.counter.innerHTML = 'Вопрос <b>' + (state.index + 1) + '</b> из ' + total;
-    el.progress.style.width = ((state.index + 1) / total * 100) + '%';
+    var n = cp.qs.length;
+    el.counter.innerHTML = '<b>Пара ' + (g.c + 1) + '</b> · вопрос <b>' + (g.i + 1) + '</b> из ' + n;
+    el.progress.style.width = ((g.i + 1) / n * 100) + '%';
+    renderBoard(el.board, { current: g.c });
+    renderMark(false);
+    el.reserveN.textContent = '(' + g.reserve.length + ')';
+    el.btnReserve.disabled = g.reserve.length === 0;
 
     el.card.classList.remove('enter', 'enter-back');
     void el.card.offsetWidth;
     if (dir) el.card.classList.add(dir === 'back' ? 'enter-back' : 'enter');
     fit();
+  }
+
+  function renderMark(animate) {
+    var g = state.game, r = g.couples[g.c].res[g.i];
+    el.btnYes.classList.toggle('on', r === true);
+    el.btnNo.classList.toggle('on', r === false);
+    if (r === null) { el.stamp.hidden = true; return; }
+    el.stamp.className = 'stamp ' + (r ? 'yes' : 'no');
+    el.stamp.textContent = r ? 'Совпало! +1' : 'Не совпало';
+    el.stamp.hidden = false;
+    if (animate) {
+      void el.stamp.offsetWidth;
+      el.stamp.classList.add('pop');
+    }
+  }
+
+  function mark(val) {
+    if (state.screen !== 'game') return;
+    var g = state.game, res = g.couples[g.c].res;
+    res[g.i] = res[g.i] === val ? null : val;   // повторное нажатие снимает отметку
+    save();
+    renderMark(true);
+    renderBoard(el.board, { current: g.c });
+  }
+
+  // Заменить текущий вопрос запасным (того же типа, если есть)
+  function fromReserve() {
+    if (state.screen !== 'game') return;
+    var g = state.game;
+    if (!g.reserve.length) return;
+    var cp = g.couples[g.c];
+    var who = QUESTIONS[cp.qs[g.i]].who;
+    var pos = -1;
+    for (var k = 0; k < g.reserve.length; k++) {
+      if (QUESTIONS[g.reserve[k]].who === who) { pos = k; break; }
+    }
+    if (pos < 0) pos = 0;
+    cp.qs[g.i] = g.reserve.splice(pos, 1)[0];
+    cp.res[g.i] = null;
+    save();
+    render('fwd');
   }
 
   // Подбираем масштаб, при котором карточка целиком помещается в сцену
@@ -158,28 +327,27 @@
   }
 
   function next() {
-    if (state.screen === 'start') { startGame(); return; }
+    if (state.screen === 'start') { startOrResume(); return; }
+    if (state.screen === 'intro') { goGame(state.game.c, 0); return; }
     if (state.screen === 'end') { goStart(); return; }
-    if (state.index < QUESTIONS.length - 1) {
-      state.index++;
-      render('fwd');
-    } else {
-      goEnd();
-    }
+    var g = state.game, n = g.couples[g.c].qs.length;
+    if (g.i < n - 1) goGame(g.c, g.i + 1);
+    else if (g.c < COUPLES - 1) goIntro(g.c + 1);
+    else goEnd();
   }
 
   function prev() {
-    if (state.screen === 'end') {
-      state.index = QUESTIONS.length - 1;
-      showScreen('game');
-      render('back');
+    var g = state.game;
+    if (!g) return;
+    if (state.screen === 'end') { goGame(COUPLES - 1, g.couples[COUPLES - 1].qs.length - 1, 'back'); return; }
+    if (state.screen === 'intro') {
+      if (g.c > 0) goGame(g.c - 1, g.couples[g.c - 1].qs.length - 1, 'back');
+      else goStart();
       return;
     }
     if (state.screen !== 'game') return;
-    if (state.index > 0) {
-      state.index--;
-      render('back');
-    }
+    if (g.i > 0) goGame(g.c, g.i - 1, 'back');
+    else goIntro(g.c);
   }
 
   // ---------- Полный экран ----------
@@ -270,9 +438,17 @@
   }
 
   // ---------- События ----------
-  $('btn-start').addEventListener('click', startGame);
+  el.btnStart.addEventListener('click', startOrResume);
+  el.btnNew.addEventListener('click', function () {
+    if (confirm('Начать новую игру? Текущий счёт будет сброшен.')) { lsDel(LS_GAME); newGame(); }
+  });
+  $('btn-intro-go').addEventListener('click', next);
+  $('btn-intro-back').addEventListener('click', prev);
   $('btn-next').addEventListener('click', next);
   $('btn-prev').addEventListener('click', prev);
+  el.btnYes.addEventListener('click', function () { mark(true); });
+  el.btnNo.addEventListener('click', function () { mark(false); });
+  el.btnReserve.addEventListener('click', fromReserve);
   $('btn-home').addEventListener('click', goStart);
   $('btn-fs').addEventListener('click', toggleFullscreen);
   $('btn-back').addEventListener('click', prev);
@@ -284,6 +460,9 @@
     var handled = true;
     if (k === ' ' || k === 'ArrowRight' || k === 'PageDown' || k === 'Enter') next();
     else if (k === 'ArrowLeft' || k === 'PageUp') prev();
+    else if (k === 'ArrowUp') mark(true);
+    else if (k === 'ArrowDown') mark(false);
+    else if (k === 'z' || k === 'Z' || k === 'я' || k === 'Я') fromReserve();
     else if (k === 'f' || k === 'F' || k === 'а' || k === 'А') toggleFullscreen();
     else handled = false;
     if (handled) {
@@ -300,7 +479,8 @@
 
   // ---------- Инициализация ----------
   initSnow($('snow'));
+  lsDel('naskolko-index'); // ключ старой версии
   updateStart();
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
-  window.__naskolko = { state: state, QUESTIONS: QUESTIONS, fit: fit };
+  window.__naskolko = { state: state, QUESTIONS: QUESTIONS, fit: fit, deal: deal };
 })();

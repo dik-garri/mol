@@ -89,6 +89,22 @@ kbd {
   animation: sway 3s ease-in-out infinite;
 }
 
+.hero-rings {
+  width: auto;
+  height: clamp(72px, 13vh, 150px);
+  margin-top: clamp(10px, 2vh, 24px);
+  overflow: visible;
+  filter: drop-shadow(0 0 18px rgba(212, 168, 67, 0.35));
+}
+.hero-rings .spark {
+  transform-origin: 96px 16px;
+  animation: twinkle 2.2s ease-in-out infinite;
+}
+@keyframes twinkle {
+  0%, 100% { opacity: 0.35; transform: scale(0.7); }
+  50% { opacity: 1; transform: scale(1.1); }
+}
+
 .hero-title {
   margin: 0.2em 0 0;
   font-weight: 900;

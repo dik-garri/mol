@@ -43,6 +43,8 @@
 | Насколько ты меня знаешь? (игра для 3 семейных пар на сцене, Рождество) | [presentations/naskolko-ty-menya-znaesh/](presentations/naskolko-ty-menya-znaesh/) |
 | Кто из вас? (игра для семейных пар, Рождество) | [presentations/kto-iz-vas/](presentations/kto-iz-vas/) |
 | Кто за нашим столом? (игра по столам, Рождество) | [presentations/kto-za-nashim-stolom/](presentations/kto-za-nashim-stolom/) |
+| Что было раньше? (игра по столам, Адвент) | [presentations/chto-bylo-ranshe/](presentations/chto-bylo-ranshe/) |
+| Правда или неправда? (игра по столам, Адвент) | [presentations/pravda-ili-nepravda/](presentations/pravda-ili-nepravda/) |
 
 ## Проповеди
 

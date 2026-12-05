@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Правда или неправда?</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800;900&display=swap">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <canvas id="snow" class="snow" aria-hidden="true"></canvas>
+
+  <!-- Салфетка (SVG-символ, используется везде через <use>) -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <linearGradient id="nap-body" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#FFFFFF"/>
+        <stop offset="1" stop-color="#DCE3EC"/>
+      </linearGradient>
+      <linearGradient id="nap-flap" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#F4F7FB"/>
+        <stop offset="1" stop-color="#C9D3DF"/>
+      </linearGradient>
+      <symbol id="napkin" viewBox="0 0 100 100">
+        <!-- бумажная салфетка: волнистый край, рельефная кайма, линия сгиба -->
+        <g transform="translate(50 50) rotate(-8) scale(0.96) translate(-50 -50)">
+          <path d="M10 10 Q15.0 7.4 20.0 10.0 Q25.0 7.4 30.0 10.0 Q35.0 7.4 40.0 10.0 Q45.0 7.4 50.0 10.0 Q55.0 7.4 60.0 10.0 Q65.0 7.4 70.0 10.0 Q75.0 7.4 80.0 10.0 Q85.0 7.4 90.0 10.0 Q92.6 15.0 90.0 20.0 Q92.6 25.0 90.0 30.0 Q92.6 35.0 90.0 40.0 Q92.6 45.0 90.0 50.0 Q92.6 55.0 90.0 60.0 Q92.6 65.0 90.0 70.0 Q92.6 75.0 90.0 80.0 Q92.6 85.0 90.0 90.0 Q85.0 92.6 80.0 90.0 Q75.0 92.6 70.0 90.0 Q65.0 92.6 60.0 90.0 Q55.0 92.6 50.0 90.0 Q45.0 92.6 40.0 90.0 Q35.0 92.6 30.0 90.0 Q25.0 92.6 20.0 90.0 Q15.0 92.6 10.0 90.0 Q7.4 85.0 10.0 80.0 Q7.4 75.0 10.0 70.0 Q7.4 65.0 10.0 60.0 Q7.4 55.0 10.0 50.0 Q7.4 45.0 10.0 40.0 Q7.4 35.0 10.0 30.0 Q7.4 25.0 10.0 20.0 Q7.4 15.0 10.0 10.0 Z" fill="url(#nap-body)" stroke="#C3CDD9" stroke-width="0.8"/>
+          <path d="M50 10 L90 10 L90 90 L50 90 Z" fill="#C9D3DF" opacity="0.4"/>
+          <path d="M17 17 L83 17 L83 83 L17 83 Z" fill="none" stroke="#AFBCCC" stroke-width="1.6" stroke-dasharray="3.2 2.6"/>
+          <path d="M23 23 L77 23 L77 77 L23 77 Z" fill="none" stroke="#C3CDD9" stroke-width="0.9"/>
+          <path d="M50 9 L50 91" stroke="#A9B6C7" stroke-width="1.3"/>
+          <g fill="#B5C1D0">
+            <circle cx="30" cy="30" r="2.2"/><circle cx="70" cy="70" r="2.2"/>
+            <circle cx="70" cy="30" r="2.2"/><circle cx="30" cy="70" r="2.2"/>
+          </g>
+        </g>
+      </symbol>
+    </defs>
+  </svg>
+
+  <!-- ============ СТАРТ ============ -->
+  <section id="screen-start" class="screen active" aria-label="Старт">
+    <div class="start-wrap">
+      <div class="eyebrow">Адвент · рождественский вечер</div>
+      <div class="hero-pair" aria-hidden="true">
+        <span class="hero-spoon">🥄</span>
+        <svg class="hero-napkin"><use href="#napkin"/></svg>
+      </div>
+      <h1 class="hero-title">Правда или неправда?</h1>
+      <div class="rule-line"></div>
+
+      <div class="panel-block">
+        <div class="panel-label">Сколько столов играет?</div>
+        <div id="tables-chips" class="chips"></div>
+      </div>
+
+      <div class="start-actions">
+        <button type="button" id="btn-start" class="btn-primary">Начать игру</button>
+        <button type="button" id="btn-new" class="btn-ghost" hidden>Новая игра</button>
+      </div>
+      <div class="keys-hint">
+        <kbd>Space</kbd>/<kbd>→</kbd> дальше · <kbd>←</kbd> назад · <kbd>T</kbd> таймер 10 с · <kbd>1</kbd>–<kbd>0</kbd> отметить стол · <kbd>S</kbd> табло · <kbd>F</kbd> полный экран · <kbd>M</kbd> звук
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ ПРАВИЛА ============ -->
+  <section id="screen-rules" class="screen" aria-label="Правила">
+    <div class="rules-wrap">
+      <div class="eyebrow">Адвент · рождественский вечер</div>
+      <h1 class="rules-title">Как играем</h1>
+
+      <div class="signs">
+        <div class="sign sign-true">
+          <span class="sign-pic">🥄</span>
+          <span class="sign-eq">=</span>
+          <span class="sign-word">Правда</span>
+        </div>
+        <div class="sign sign-false">
+          <svg class="sign-pic sign-napkin"><use href="#napkin"/></svg>
+          <span class="sign-eq">=</span>
+          <span class="sign-word">Неправда</span>
+        </div>
+      </div>
+
+      <ol class="rules">
+        <li><span class="r-ico">📜</span><span>На экране&nbsp;– утверждение. Стол тихо совещается: правда или нет?</span></li>
+        <li><span class="r-ico">⏳</span><span>На счёт «3&nbsp;– 2&nbsp;– 1» каждый стол поднимает <b class="c-true">ложку</b>, если это <b class="c-true">правда</b>, или <b class="c-false">салфетку</b>, если <b class="c-false">неправда</b></span></li>
+        <li><span class="r-ico">⭐</span><span>Угадал&nbsp;– столу +1 очко. Побеждает стол с самым большим счётом</span></li>
+      </ol>
+
+      <div class="start-actions">
+        <button type="button" class="btn-ghost" id="btn-rules-back">← Назад</button>
+        <button type="button" class="btn-primary" id="btn-rules-go">Пробный вопрос <kbd>Space</kbd></button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ ПОСЛЕ ДЕМО ============ -->
+  <section id="screen-intro" class="screen" aria-label="Начинаем">
+    <div class="intro-wrap">
+      <div class="eyebrow">Разминка позади</div>
+      <h1 class="intro-title">Играем на очки!</h1>
+      <div class="rule-line"></div>
+      <p class="intro-sub" id="intro-sub">20 утверждений · за верный ответ&nbsp;– +1 столу</p>
+      <div class="intro-signs" aria-hidden="true">
+        <span class="mini-sign t">🥄 Правда</span>
+        <span class="mini-sign f"><svg class="mini-napkin"><use href="#napkin"/></svg> Неправда</span>
+      </div>
+      <div class="start-actions">
+        <button type="button" class="btn-ghost" id="btn-intro-back">← Назад</button>
+        <button type="button" class="btn-primary" id="btn-intro-go">Поехали! <kbd>Space</kbd></button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ ИГРА ============ -->
+  <section id="screen-game" class="screen" aria-label="Игра" data-phase="q">
+    <header class="topbar">
+      <div class="counter" id="counter">Утверждение 1 из 20</div>
+      <div class="board board-mini" id="board" title="Табло (S)"></div>
+      <div class="top-actions">
+        <button type="button" class="icon-btn" id="btn-board" title="Табло (S)" aria-label="Табло">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20V11M12 20V5M19 20v-6" fill="none"/></svg>
+        </button>
+        <button type="button" class="icon-btn" id="btn-sound" title="Звук (M)" aria-label="Звук">
+          <svg class="ico-on" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16 8.5a4.5 4.5 0 0 1 0 7" fill="none"/><path d="M18.5 6a8 8 0 0 1 0 12" fill="none"/></svg>
+          <svg class="ico-off" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16.5 9.5l5 5M21.5 9.5l-5 5" fill="none"/></svg>
+        </button>
+        <button type="button" class="icon-btn" id="btn-fs" title="Полный экран (F)" aria-label="Полный экран">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5" fill="none"/></svg>
+        </button>
+        <button type="button" class="icon-btn" id="btn-home" title="В начало" aria-label="В начало">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7M6 9.5V20h4.5v-6h3v6H18V9.5" fill="none"/></svg>
+        </button>
+      </div>
+      <div class="progress"><div class="progress-fill" id="progress-fill"></div></div>
+    </header>
+
+    <main class="stage" id="stage">
+      <div class="q-card" id="q-card">
+        <div class="q-cat" id="q-cat"></div>
+        <div class="q-box" id="q-box">
+          <div class="q-text" id="q-text"></div>
+        </div>
+
+        <!-- Фаза «подняли»: ведущий смотрит на столы -->
+        <div class="up-block" aria-live="polite">
+          <span class="up-pic">🥄</span>
+          <span class="up-word">Держим! Смотрим на столы…</span>
+          <svg class="up-pic up-napkin"><use href="#napkin"/></svg>
+        </div>
+
+        <!-- Фаза «ответ» -->
+        <div class="answer" id="answer">
+          <div class="verdict" id="verdict">
+            <span class="verdict-pic" id="verdict-pic"></span>
+            <span class="verdict-word" id="verdict-word">Правда</span>
+          </div>
+          <div class="explain" id="explain"></div>
+          <div class="ref" id="ref"></div>
+        </div>
+      </div>
+
+      <div class="timer" id="timer" hidden>
+        <svg viewBox="0 0 120 120" aria-hidden="true">
+          <circle class="timer-track" cx="60" cy="60" r="52"/>
+          <circle class="timer-ring" id="timer-ring" cx="60" cy="60" r="52"/>
+        </svg>
+        <div class="timer-num" id="timer-num">10</div>
+      </div>
+    </main>
+
+    <!-- Постоянная подсказка: что поднимать -->
+    <div class="legend" id="legend" aria-hidden="true">
+      <span class="legend-item t"><span class="legend-pic">🥄</span> Правда</span>
+      <span class="legend-sep">·</span>
+      <span class="legend-item f"><svg class="legend-pic legend-napkin"><use href="#napkin"/></svg> Неправда</span>
+    </div>
+
+    <!-- Отметка столов (после ответа) -->
+    <div class="tables-row" id="tables-row">
+      <span class="tables-label">Кто угадал?</span>
+      <div class="tables-btns" id="tables-btns"></div>
+    </div>
+    <div class="demo-note" id="demo-note">Пробный вопрос&nbsp;– очки не считаются</div>
+
+    <footer class="bottombar">
+      <button type="button" class="btn-ghost" id="btn-prev" title="Назад (←)">←</button>
+      <div class="phase-q">
+        <button type="button" class="btn-ghost" id="btn-timer">⏱ Таймер 10 с <kbd>T</kbd></button>
+        <button type="button" class="btn-primary btn-go" id="btn-count">Поднимаем! 3-2-1 <kbd>Space</kbd></button>
+      </div>
+      <div class="phase-up">
+        <button type="button" class="btn-primary btn-go" id="btn-reveal">Открыть ответ <kbd>Space</kbd></button>
+      </div>
+      <div class="phase-reveal">
+        <button type="button" class="btn-primary btn-go" id="btn-next">Дальше <kbd>Space</kbd></button>
+      </div>
+    </footer>
+  </section>
+
+  <!-- ============ ОТСЧЁТ ============ -->
+  <div id="countdown" class="countdown" aria-live="assertive" hidden>
+    <div class="cd-ring" id="cd-ring"></div>
+    <div class="cd-num" id="cd-num">3</div>
+  </div>
+
+  <!-- ============ ТАБЛО (S) ============ -->
+  <div id="overlay-board" class="overlay-board" hidden>
+    <div class="ob-wrap">
+      <div class="eyebrow">Табло</div>
+      <h2 class="ob-title" id="ob-title">Счёт по столам</h2>
+      <div class="rule-line"></div>
+      <div class="board board-big" id="ob-board"></div>
+      <div class="keys-hint"><kbd>S</kbd> или <kbd>Esc</kbd>&nbsp;– закрыть</div>
+    </div>
+  </div>
+
+  <!-- ============ ИТОГИ ============ -->
+  <section id="screen-end" class="screen" aria-label="Итоги">
+    <div class="end-wrap">
+      <div class="eyebrow">Адвент · рождественский вечер</div>
+      <div class="hero-emoji" aria-hidden="true">🎄</div>
+      <h1 class="hero-title" id="end-title">Итоги</h1>
+      <div class="rule-line"></div>
+      <div class="board board-big" id="end-board"></div>
+      <div class="end-actions">
+        <button type="button" class="btn-ghost" id="btn-back">← К последнему вопросу</button>
+        <button type="button" class="btn-primary" id="btn-tostart">В начало</button>
+      </div>
+    </div>
+  </section>
+
+  <script src="app.js"></script>
+</body>
+</html>

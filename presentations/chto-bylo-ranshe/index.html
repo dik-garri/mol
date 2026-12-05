@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Что было раньше?</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800;900&display=swap">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <canvas id="snow" class="snow" aria-hidden="true"></canvas>
+
+  <!-- ============ СТАРТ ============ -->
+  <section id="screen-start" class="screen active" aria-label="Старт">
+    <div class="start-wrap">
+      <div class="eyebrow">Адвент &middot; рождественский вечер</div>
+      <div class="hero-emoji" aria-hidden="true">⏳</div>
+      <h1 class="hero-title">Что было раньше?</h1>
+      <div class="rule-line"></div>
+      <p class="start-sub">Два события на экране &ndash; угадайте, какое случилось раньше</p>
+
+      <div class="panel-block">
+        <div class="panel-label">Сколько столов играет</div>
+        <div id="tables-chips" class="chips"></div>
+      </div>
+
+      <div class="start-actions">
+        <button type="button" id="btn-start" class="btn-primary">Начать игру</button>
+        <button type="button" id="btn-new" class="btn-ghost" hidden>Новая игра</button>
+      </div>
+      <div class="keys-hint">
+        <kbd>Space</kbd>/<kbd>→</kbd> дальше · <kbd>←</kbd> назад · <kbd>T</kbd> таймер · <kbd>1</kbd>&ndash;<kbd>0</kbd> отметить стол · <kbd>S</kbd> табло · <kbd>F</kbd> полный экран · <kbd>M</kbd> звук
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ ПРАВИЛА ============ -->
+  <section id="screen-rules" class="screen" aria-label="Правила">
+    <div class="rules-wrap">
+      <div class="eyebrow">Адвент &middot; рождественский вечер</div>
+      <h1 class="hero-title rules-title">Как играем</h1>
+      <div class="rule-line"></div>
+      <ol class="rules">
+        <li><span class="r-ico" aria-hidden="true">🖼️</span><span>На экране &ndash; два события: <b class="n1">1</b> и <b class="n2">2</b></span></li>
+        <li><span class="r-ico" aria-hidden="true">🗣️</span><span>Стол тихо совещается &ndash; 15 секунд</span></li>
+        <li><span class="r-ico" aria-hidden="true">✌️</span><span>По команде капитан стола показывает <b class="gold">1</b> или <b class="gold">2</b> пальца: что было <b class="gold">раньше</b></span></li>
+        <li><span class="r-ico" aria-hidden="true">⭐</span><span>Угадали &ndash; столу <b class="green">+1</b>. Побеждает стол, набравший больше всех</span></li>
+      </ol>
+      <div class="start-actions">
+        <button type="button" class="btn-ghost" id="btn-rules-back">← Назад</button>
+        <button type="button" class="btn-primary" id="btn-rules-go">Пробный вопрос <kbd>Space</kbd></button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ ИГРА ============ -->
+  <section id="screen-game" class="screen" aria-label="Игра" data-phase="q">
+    <header class="topbar">
+      <div class="counter" id="counter">Вопрос 1 из 20</div>
+      <div class="board board-mini" id="board-mini"></div>
+      <div class="top-actions">
+        <button type="button" class="icon-btn" id="btn-board" title="Табло (S)" aria-label="Табло">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20V11M12 20V4M19 20v-6" fill="none"/></svg>
+        </button>
+        <button type="button" class="icon-btn" id="btn-sound" title="Звук (M)" aria-label="Звук">
+          <svg class="ico-on" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16 8.5a4.5 4.5 0 0 1 0 7" fill="none"/><path d="M18.5 6a8 8 0 0 1 0 12" fill="none"/></svg>
+          <svg class="ico-off" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16.5 9.5l5 5M21.5 9.5l-5 5" fill="none"/></svg>
+        </button>
+        <button type="button" class="icon-btn" id="btn-fs" title="Полный экран (F)" aria-label="Полный экран">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5" fill="none"/></svg>
+        </button>
+        <button type="button" class="icon-btn" id="btn-home" title="В начало" aria-label="В начало">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7M6 9.5V20h4.5v-6h3v6H18V9.5" fill="none"/></svg>
+        </button>
+      </div>
+    </header>
+    <div class="progress"><div class="progress-fill" id="progress-fill"></div></div>
+
+    <main class="stage" id="stage">
+      <div class="q-card" id="q-card">
+        <div class="q-tag" id="q-tag"></div>
+        <h2 class="q-head">Что было раньше?</h2>
+        <div class="pair">
+          <div class="ev" id="ev1">
+            <div class="ev-num">1</div>
+            <div class="ev-emoji" id="ev1-emoji"></div>
+            <div class="ev-text" id="ev1-text"></div>
+            <div class="ev-year" id="ev1-year"></div>
+            <div class="ev-stamp">Раньше!</div>
+          </div>
+          <div class="vs" id="vs">
+            <span class="vs-word">или</span>
+            <div class="timer" id="timer" hidden>
+              <svg viewBox="0 0 120 120" aria-hidden="true">
+                <circle class="timer-track" cx="60" cy="60" r="52"/>
+                <circle class="timer-ring" id="timer-ring" cx="60" cy="60" r="52"/>
+              </svg>
+              <div class="timer-num" id="timer-num">15</div>
+            </div>
+          </div>
+          <div class="ev" id="ev2">
+            <div class="ev-num">2</div>
+            <div class="ev-emoji" id="ev2-emoji"></div>
+            <div class="ev-text" id="ev2-text"></div>
+            <div class="ev-year" id="ev2-year"></div>
+            <div class="ev-stamp">Раньше!</div>
+          </div>
+        </div>
+        <div class="info">
+          <div class="diff" id="diff"></div>
+          <div class="note" id="note"></div>
+        </div>
+      </div>
+    </main>
+
+    <footer class="bottombar">
+      <button type="button" class="btn-ghost btn-back" id="btn-prev" title="Назад (←)">←</button>
+      <div class="bar-q">
+        <button type="button" class="btn-ghost" id="btn-timer">⏱ Таймер 15 с <kbd>T</kbd></button>
+        <button type="button" class="btn-primary" id="btn-reveal">Показать ответ <kbd>Space</kbd></button>
+      </div>
+      <div class="bar-reveal">
+        <span class="marks-label" id="marks-label">Угадали:</span>
+        <div class="marks" id="marks"></div>
+        <span class="demo-note">Пробный вопрос &ndash; очки не считаем</span>
+        <button type="button" class="btn-primary" id="btn-next">Дальше <kbd>Space</kbd></button>
+      </div>
+    </footer>
+  </section>
+
+  <!-- ============ ИТОГИ ============ -->
+  <section id="screen-end" class="screen" aria-label="Итоги">
+    <div class="end-wrap">
+      <div class="eyebrow">Адвент &middot; рождественский вечер</div>
+      <div class="hero-emoji" aria-hidden="true">🎄</div>
+      <h1 class="hero-title end-title" id="end-title">Итоги</h1>
+      <div class="rule-line"></div>
+      <div class="board board-big" id="end-board"></div>
+      <div class="end-actions">
+        <button type="button" class="btn-ghost" id="btn-back">← К последнему вопросу</button>
+        <button type="button" class="btn-primary" id="btn-tostart">В начало</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ ТАБЛО (S) ============ -->
+  <div class="overlay" id="overlay" hidden>
+    <div class="overlay-wrap">
+      <div class="eyebrow">Что было раньше?</div>
+      <h1 class="hero-title overlay-title">Табло</h1>
+      <div class="rule-line"></div>
+      <div class="board board-big" id="overlay-board"></div>
+      <div class="keys-hint"><kbd>S</kbd> или <kbd>Esc</kbd> &ndash; закрыть</div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

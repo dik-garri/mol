@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Листок ответов – Угадай, что на экране</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800;900&display=swap">
+  <style>
+    /* Печатный листок ответов: A4, светлый фон, крупно */
+    @page { size: A4 portrait; margin: 10mm 12mm; }
+
+    * { box-sizing: border-box; }
+    html, body { margin: 0; background: #E9E4D8; color: #1E1B16; font-family: "Montserrat", "Helvetica Neue", Arial, sans-serif; }
+
+    .controls {
+      position: sticky;
+      top: 0;
+      z-index: 5;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 10px 18px;
+      padding: 14px 16px;
+      background: #0F1B2D;
+      color: #F0EBE0;
+      font-weight: 600;
+      font-size: 16px;
+    }
+    .controls select, .controls button {
+      font: inherit;
+      font-weight: 700;
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(122, 139, 168, 0.5);
+      background: rgba(255, 255, 255, 0.06);
+      color: #F0EBE0;
+    }
+    .controls select option { color: #1E1B16; }
+    .controls button.primary { background: #D4A843; color: #0F1B2D; border-color: #D4A843; cursor: pointer; }
+    .controls .muted { color: #7A8BA8; font-weight: 600; font-size: 14px; }
+
+    .sheets { padding: 20px 0 40px; }
+
+    .sheet {
+      width: 210mm;
+      min-height: 297mm;
+      margin: 0 auto 20px;
+      padding: 10mm 12mm;
+      background: #FFFFFF;
+      box-shadow: 0 6px 24px rgba(0, 0, 0, 0.18);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8mm;
+      padding-bottom: 4mm;
+      border-bottom: 1mm solid #D4A843;
+    }
+    .eyebrow { font-size: 10pt; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: #6B6457; }
+    h1 { margin: 1.5mm 0 0; font-size: 25pt; font-weight: 900; line-height: 1.05; }
+    .table-no {
+      flex: none;
+      display: flex;
+      align-items: flex-end;
+      gap: 3mm;
+      font-size: 22pt;
+      font-weight: 900;
+      white-space: nowrap;
+    }
+    .table-no .box {
+      min-width: 24mm;
+      height: 17mm;
+      border: 0.8mm solid #1E1B16;
+      border-radius: 3mm;
+      display: grid;
+      place-items: center;
+      font-size: 30pt;
+    }
+
+    .how {
+      margin: 4mm 0 4mm;
+      font-size: 12pt;
+      font-weight: 600;
+      line-height: 1.4;
+    }
+    .how b { font-weight: 800; }
+
+    table { width: 100%; border-collapse: collapse; table-layout: fixed; }
+    th, td { border: 0.5mm solid #1E1B16; text-align: center; }
+    th {
+      padding: 2mm 1mm;
+      background: #F3EAD3;
+      font-size: 13pt;
+      font-weight: 800;
+      line-height: 1.15;
+    }
+    th small { display: block; font-size: 10.5pt; font-weight: 700; color: #8A6410; }
+    th.n, td.n { width: 15mm; }
+    td { height: 15.5mm; }
+    td.n { font-size: 18pt; font-weight: 900; background: #FBF7EE; }
+    tr.demo td { background: #F1F1F1; }
+    tr.demo td.n { font-size: 11pt; line-height: 1.1; }
+    tr.demo td.n small { display: block; font-size: 7.5pt; font-weight: 700; color: #6B6457; }
+
+    .foot {
+      margin-top: auto;
+      padding-top: 4mm;
+      display: flex;
+      justify-content: space-between;
+      gap: 6mm;
+      font-size: 10.5pt;
+      font-weight: 600;
+      color: #4A453C;
+    }
+    .foot b { color: #1E1B16; }
+
+    @media print {
+      html, body { background: #FFFFFF; }
+      .controls { display: none; }
+      .sheets { padding: 0; }
+      .sheet { width: auto; min-height: 0; height: 277mm; margin: 0; padding: 0; box-shadow: none; break-after: page; page-break-after: always; }
+      .sheet:last-child { break-after: auto; page-break-after: auto; }
+      th, td.n, tr.demo td { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    }
+
+    @media screen and (max-width: 840px) {
+      .sheet { width: 100%; min-height: 0; padding: 16px; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="controls">
+    <label>Листков:
+      <select id="mode"></select>
+    </label>
+    <button type="button" class="primary" id="btn-print">🖨 Печатать</button>
+    <span class="muted">Один листок – на один стол. Номер стола можно вписать от руки.</span>
+  </div>
+
+  <div class="sheets" id="sheets"></div>
+
+  <script>
+    (function () {
+      'use strict';
+      var ITEMS = 12;  // столько предметов в игре (строки 1–12) + пробный «П»
+      var LS_TABLES = 'advent-tables';
+
+      function lsGet(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+      var tables = parseInt(lsGet(LS_TABLES), 10);
+      if (!(tables >= 2 && tables <= 12)) tables = 6;
+
+      var mode = document.getElementById('mode');
+      var opts = [{ v: 'blank', t: '1 пустой (номер стола – от руки)' }];
+      for (var n = 2; n <= 12; n++) opts.push({ v: String(n), t: n + ' – с номерами столов 1–' + n });
+      opts.forEach(function (o) {
+        var op = document.createElement('option');
+        op.value = o.v;
+        op.textContent = o.t;
+        mode.appendChild(op);
+      });
+      mode.value = String(tables);
+
+      function sheet(no) {
+        var rows = '<tr class="demo"><td class="n">П<small>пробный</small></td><td></td><td></td><td></td></tr>';
+        for (var i = 1; i <= ITEMS; i++) rows += '<tr><td class="n">' + i + '</td><td></td><td></td><td></td></tr>';
+        return '<section class="sheet">' +
+          '<div class="head">' +
+            '<div><div class="eyebrow">Адвент · рождественский вечер</div><h1>Угадай, что на экране</h1></div>' +
+            '<div class="table-no">Стол №<span class="box">' + (no || '') + '</span></div>' +
+          '</div>' +
+          '<div class="how">На каждом этапе пишите, <b>что это за предмет</b>, в клетку этапа. Можно передумать.<br>' +
+            'Угадали на этапе 1&nbsp;– <b>3 очка</b>, на этапе 2&nbsp;– <b>2 очка</b>, на этапе 3&nbsp;– <b>1 очко</b>.</div>' +
+          '<table>' +
+            '<thead><tr><th class="n">№</th><th>Этап 1<small>3 очка</small></th><th>Этап 2<small>2 очка</small></th><th>Этап 3<small>1 очко</small></th></tr></thead>' +
+            '<tbody>' + rows + '</tbody>' +
+          '</table>' +
+          '<div class="foot"><span>Строка <b>«П»</b>&nbsp;– пробный предмет, он не в счёт</span><span>Счастливого Рождества! ✨</span></div>' +
+        '</section>';
+      }
+
+      function render() {
+        var v = mode.value, html = '';
+        if (v === 'blank') html = sheet('');
+        else for (var t = 1; t <= Number(v); t++) html += sheet(t);
+        document.getElementById('sheets').innerHTML = html;
+      }
+
+      mode.addEventListener('change', render);
+      document.getElementById('btn-print').addEventListener('click', function () { window.print(); });
+      render();
+    })();
+  </script>
+</body>
+</html>

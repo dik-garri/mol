@@ -45,6 +45,7 @@
 | Кто за нашим столом? (игра по столам, Рождество) | [presentations/kto-za-nashim-stolom/](presentations/kto-za-nashim-stolom/) |
 | Что было раньше? (игра по столам, Адвент) | [presentations/chto-bylo-ranshe/](presentations/chto-bylo-ranshe/) |
 | Правда или неправда? (игра по столам, Адвент) | [presentations/pravda-ili-nepravda/](presentations/pravda-ili-nepravda/) |
+| Угадай, что на экране (игра по столам, Адвент) | [presentations/ugaday-chto-na-ekrane/](presentations/ugaday-chto-na-ekrane/) |
 
 ## Проповеди
 

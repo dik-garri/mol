@@ -7,45 +7,50 @@
   'use strict';
 
   // ---------- Предметы ----------
-  // fx, fy – фокус-точка в % от ширины/высоты фото (куда «смотрит» лупа на этапах 1–2)
-  // zoom – увеличение на этапах 1, 2, 3; w, h – размер файла (для пропорций рамки)
+  // fx, fy – фокус-точка в % от ширины/высоты фото (куда «смотрит» лупа на этапах 2–4)
+  // f1 – своя фокус-точка для самого крупного этапа 1 (если нет – fx, fy)
+  // zoom – увеличение на этапах 1, 2, 3, 4; w, h – размер файла (для пропорций рамки)
+  // detail – чёткая вставка из оригинала (img/zoom/) для этапа 1: x, y, w, h в % от кадра
   // alt – что ещё засчитать (подсказка ведущему)
   var DEMO = {
     id: 'yabloko', name: 'Яблоко', img: 'img/yabloko.jpg', w: 1600, h: 1451,
-    fx: 30, fy: 45, zoom: [5, 2.6, 1.5],
+    fx: 30, fy: 45, zoom: [10, 5, 2.6, 1.5],
     credit: 'Abhijit Tembhekar, CC BY 2.0'
   };
 
   var ITEMS = [
     { id: 'mandarin', name: 'Мандарин', alt: 'апельсин – тоже засчитываем', img: 'img/mandarin.jpg', w: 1600, h: 1269,
-      fx: 40, fy: 40, zoom: [7, 3.2, 1.6], credit: 'Filo gèn’, CC BY-SA 4.0' },
+      fx: 40, fy: 40, zoom: [15, 7, 3.2, 1.6], f1: [40, 40], credit: 'Filo gèn’, CC BY-SA 4.0' },
     { id: 'budilnik', name: 'Будильник', alt: 'засчитываем и «часы»', img: 'img/budilnik.jpg', w: 1600, h: 1200,
-      fx: 41, fy: 29, zoom: [7, 3.2, 1.6], credit: 'Lankyrider, CC BY-SA 4.0' },
+      fx: 41, fy: 29, zoom: [15, 7, 3.2, 1.6], f1: [44, 62], credit: 'Lankyrider, CC BY-SA 4.0' },
     { id: 'shar', name: 'Ёлочный шар', alt: 'засчитываем и «ёлочная игрушка»', img: 'img/shar.jpg', w: 1600, h: 1156,
-      fx: 47, fy: 33, zoom: [7, 3.2, 1.6], credit: 'Michal Osmenda, CC BY-SA 2.0' },
+      fx: 47, fy: 33, zoom: [15, 7, 3.2, 1.6], f1: [46, 27], credit: 'Michal Osmenda, CC BY-SA 2.0' },
     { id: 'varezhka', name: 'Варежка', alt: 'засчитываем и «рукавица»', img: 'img/varezhka.jpg', w: 1600, h: 1200,
-      fx: 46, fy: 46, zoom: [7, 3.2, 1.6], credit: 'dooneling, CC BY 2.0' },
+      fx: 46, fy: 46, zoom: [15, 7, 3.2, 1.6], f1: [46, 46], credit: 'dooneling, CC BY 2.0' },
     { id: 'klyuch', name: 'Ключ', alt: '', img: 'img/klyuch.jpg', w: 1034, h: 1600,
-      fx: 41, fy: 79, zoom: [5, 2.6, 1.4], credit: 'Cooper Hewitt, Smithsonian Design Museum, общественное достояние' },
-    { id: 'svecha', name: 'Свеча', alt: '', img: 'img/svecha.jpg', w: 1600, h: 1064,
-      fx: 45, fy: 70, zoom: [7, 3.2, 1.6], credit: 'domdomegg, CC BY 4.0' },
+      fx: 41, fy: 79, zoom: [13, 5, 2.6, 1.4], f1: [51, 50], credit: 'Cooper Hewitt, Smithsonian Design Museum, общественное достояние' },
+    { id: 'svecha', name: 'Свеча', alt: '', img: 'img/svecha.jpg', w: 1600, h: 1600,
+      fx: 36, fy: 58, zoom: [15, 7, 3.2, 1.6], f1: [38, 60],
+      detail: { src: 'img/zoom/svecha.jpg', x: 30.007, y: 52.003, w: 16.005, h: 16.005 }, credit: 'Donald Olszewski, CC BY 4.0' },
     { id: 'chaynik', name: 'Чайник', alt: 'засчитываем и «заварник»', img: 'img/chaynik.jpg', w: 1600, h: 1066,
-      fx: 43, fy: 40, zoom: [7, 3.2, 1.6], credit: 'George Chernilevsky, общественное достояние' },
+      fx: 43, fy: 40, zoom: [15, 7, 3.2, 1.6], f1: [43, 40], credit: 'George Chernilevsky, общественное достояние' },
     { id: 'snezhinka', name: 'Снежинка', alt: '', img: 'img/snezhinka.jpg', w: 1600, h: 1200,
-      fx: 63, fy: 36, zoom: [6, 3, 1.6], credit: 'Alexey Kljatov, CC BY 4.0' },
+      fx: 63, fy: 36, zoom: [11, 6, 3, 1.6], f1: [63, 36], credit: 'Alexey Kljatov, CC BY 4.0' },
     { id: 'lampochka', name: 'Лампочка', alt: '', img: 'img/lampochka.jpg', w: 1080, h: 1600,
-      fx: 50, fy: 80, zoom: [6, 3, 1.5], credit: 'KMJ (de.wikipedia), CC BY-SA 3.0' },
+      fx: 50, fy: 80, zoom: [11, 6, 3, 1.5], f1: [50, 80], credit: 'KMJ (de.wikipedia), CC BY-SA 3.0' },
     { id: 'shishka', name: 'Шишка', alt: 'сосновая шишка', img: 'img/shishka.jpg', w: 1600, h: 1600,
-      fx: 36, fy: 56, zoom: [6, 3, 1.5], credit: 'Didier Descouens, CC BY-SA 4.0' },
+      fx: 36, fy: 56, zoom: [14, 6, 3, 1.5], f1: [36, 56], credit: 'Didier Descouens, CC BY-SA 4.0' },
     { id: 'pryanik', name: 'Пряник', alt: 'засчитываем и «имбирное печенье», «печенье-человечек»', img: 'img/pryanik.jpg', w: 1071, h: 1600,
-      fx: 38, fy: 42, zoom: [6, 3, 1.5], credit: 'Gaetan Lee, CC BY 2.0' },
+      fx: 38, fy: 42, zoom: [14, 6, 3, 1.5], f1: [60, 33], credit: 'Gaetan Lee, CC BY 2.0' },
     { id: 'sanki', name: 'Санки', alt: 'засчитываем и «салазки»', img: 'img/sanki.jpg', w: 1600, h: 1066,
-      fx: 62, fy: 22, zoom: [7, 3.2, 1.6], credit: 'Iswoar, CC BY-SA 3.0' }
+      fx: 62, fy: 22, zoom: [15, 7, 3.2, 1.6], f1: [62, 22], credit: 'Iswoar, CC BY-SA 3.0' }
   ];
 
-  var POINTS = [3, 2, 1];       // очки за этапы 1, 2, 3
+  var STAGES = 4;                 // этапов отдаления
+  var REVEAL = STAGES + 1;        // номер шага «ответ»
+  var POINTS = [4, 3, 2, 1];      // очки за этапы 1, 2, 3, 4
   var TIMER_SEC = 20;
-  var LS_GAME = 'ugaday-game-v1';
+  var LS_GAME = 'ugaday-game-v2';  // v2 – 4 этапа (старые сохранения v1 не подходят)
   var LS_TABLES = 'advent-tables';  // общий ключ для всех игр вечера
   var LS_MUTED = 'ugaday-muted';
 
@@ -54,13 +59,13 @@
   function lsDel(k) { try { localStorage.removeItem(k); } catch (e) { /* ignore */ } }
 
   // ---------- Сценарий: линейный список шагов ----------
-  // rules → демо (этапы 1–3 + ответ) → ready → предметы 1..N (этапы 1–3 + ответ) → end
+  // rules → демо (этапы 1–4 + ответ) → ready → предметы 1..N (этапы 1–4 + ответ) → end
   var STEPS = (function () {
     var s = [{ t: 'rules' }];
-    for (var d = 1; d <= 4; d++) s.push({ t: 'item', i: 0, s: d });
+    for (var d = 1; d <= REVEAL; d++) s.push({ t: 'item', i: 0, s: d });
     s.push({ t: 'ready' });
     for (var i = 1; i <= ITEMS.length; i++) {
-      for (var k = 1; k <= 4; k++) s.push({ t: 'item', i: i, s: k });
+      for (var k = 1; k <= REVEAL; k++) s.push({ t: 'item', i: i, s: k });
     }
     s.push({ t: 'end' });
     return s;
@@ -93,7 +98,8 @@
     chips: $('tables-chips'), btnStart: $('btn-start'), btnNew: $('btn-new'),
     readySub: $('ready-sub'),
     counter: $('counter'), progress: $('progress-fill'), mini: $('board-mini'),
-    stage: $('stage'), frameBox: $('frame-box'), frame: $('frame'), photo: $('photo'), credit: $('credit'),
+    stage: $('stage'), frameBox: $('frame-box'), frame: $('frame'), zoomer: $('zoomer'),
+    photo: $('photo'), detail: $('detail'), credit: $('credit'),
     indText: $('ind-text'), indRow: $('ind-row'), indicator: $('indicator'),
     side: $('side'), answer: $('answer'), answerAlt: $('answer-alt'), sideDemo: $('side-demo'),
     sideScore: $('side-score'), tablesBox: $('tables'),
@@ -152,17 +158,17 @@
     return false;
   }
 
-  // Щелчок по столу: пусто → 3 → 2 → 1 → 0 (пусто) → 3 …
+  // Щелчок по столу: пусто → 4 → 3 → 2 → 1 → 0 (пусто) → 4 …
   function cycleTable(t) {
     var step = STEPS[state.game.pos];
-    if (state.screen !== 'game' || !step || step.s !== 4 || step.i === 0) return;
+    if (state.screen !== 'game' || !step || step.s !== REVEAL || step.i === 0) return;
     if (t < 1 || t > state.tables) return;
     var sc = itemScores(itemAt(step.i).id);
     var cur = sc[t] || 0;
-    var nxt = cur === 0 ? 3 : cur - 1;
+    var nxt = cur === 0 ? POINTS[0] : cur - 1;
     if (nxt) sc[t] = nxt; else delete sc[t];
     save();
-    if (nxt) beep(392 + nxt * 130, 0.12, 'triangle', 0.25); else beep(220, 0.1, 'sine', 0.18);
+    if (nxt) beep(392 + nxt * 110, 0.12, 'triangle', 0.25); else beep(220, 0.1, 'sine', 0.18);
     renderTables(t);
     renderMini(t);
     if (!el.overlay.hidden) renderOverlay();
@@ -222,7 +228,7 @@
     var done = 0;
     if (step) {
       if (step.t === 'end') done = ITEMS.length;
-      else if (step.t === 'item' && step.i > 0) done = step.s === 4 ? step.i : step.i - 1;
+      else if (step.t === 'item' && step.i > 0) done = step.s === REVEAL ? step.i : step.i - 1;
     }
     el.overlaySub.textContent = done ? 'После ' + done + ' ' + plural(done, 'предмета', 'предметов', 'предметов') + ' из ' + ITEMS.length : 'Пока без очков';
   }
@@ -323,10 +329,13 @@
 
   // ---------- Предмет ----------
   // Сдвиг, при котором фокус-точка в центре рамки, но фото не «отъезжает» от краёв
+  // На этапе 1 у предмета может быть своя фокус-точка (f1), дальше – общая (fx, fy)
   function transformFor(item, s) {
-    if (s >= 4) return 'translate(0%, 0%) scale(1)';
+    if (s >= REVEAL) return 'translate(0%, 0%) scale(1)';
     var z = item.zoom[s - 1];
-    var tx = 50 - z * item.fx, ty = 50 - z * item.fy;
+    var fx = s === 1 && item.f1 ? item.f1[0] : item.fx;
+    var fy = s === 1 && item.f1 ? item.f1[1] : item.fy;
+    var tx = 50 - z * fx, ty = 50 - z * fy;
     var min = 100 - 100 * z;
     tx = Math.max(min, Math.min(0, tx));
     ty = Math.max(min, Math.min(0, ty));
@@ -336,7 +345,7 @@
   function renderItem(step, dir) {
     var item = itemAt(step.i);
     var isDemo = step.i === 0;
-    var reveal = step.s === 4;
+    var reveal = step.s === REVEAL;
     var fresh = state.lastItem !== step.i;
     state.lastItem = step.i;
 
@@ -347,22 +356,23 @@
     el.counter.innerHTML = isDemo
       ? '<b>Пробный предмет</b> · не в счёт'
       : 'Предмет <b>' + step.i + '</b> из ' + ITEMS.length;
-    el.progress.style.width = isDemo ? '0%' : ((step.i - 1 + step.s / 4) / ITEMS.length * 100) + '%';
+    el.progress.style.width = isDemo ? '0%' : ((step.i - 1 + step.s / REVEAL) / ITEMS.length * 100) + '%';
     renderMini();
 
     // Фото
     if (fresh) {
-      el.photo.style.transition = 'none';
+      el.zoomer.style.transition = 'none';
       el.frame.style.transition = 'none';
       el.photo.src = item.img;
       el.photo.alt = reveal ? item.name : 'Загаданный предмет';
+      setDetail(item.detail);
     }
     el.credit.textContent = 'Фото: ' + item.credit + ' · Wikimedia Commons';
     layout();
-    el.photo.style.transform = transformFor(item, step.s);
+    el.zoomer.style.transform = transformFor(item, step.s);
     if (fresh) {
-      void el.photo.offsetWidth;
-      el.photo.style.transition = '';
+      void el.zoomer.offsetWidth;
+      el.zoomer.style.transition = '';
       el.frame.style.transition = '';
       el.frame.classList.remove('enter', 'enter-back');
       void el.frame.offsetWidth;
@@ -375,7 +385,7 @@
     // Индикатор этапа
     if (!reveal) {
       var p = POINTS[step.s - 1];
-      el.indText.innerHTML = 'Этап <b>' + step.s + '</b> из 3 · <b class="c-gold">' + p + ' ' + plural(p, 'очко', 'очка', 'очков') + '</b>';
+      el.indText.innerHTML = 'Этап <b>' + step.s + '</b> из ' + STAGES + ' · <b class="c-gold">' + p + ' ' + plural(p, 'очко', 'очка', 'очков') + '</b>';
       el.indRow.innerHTML = '✏️ ' + (isDemo ? 'Строка <b>«П»</b>' : 'Строка <b>' + step.i + '</b>');
       el.indicator.setAttribute('data-s', step.s);
     }
@@ -395,9 +405,21 @@
     el.btnTimer.hidden = reveal;
   }
 
+  // Чёткая вставка (кусок оригинала в высоком разрешении) поверх фото – для сильного увеличения.
+  // Лежит в том же масштабируемом слое, поэтому совпадает с фото на всех этапах.
+  function setDetail(d) {
+    if (!d) { el.detail.hidden = true; el.detail.removeAttribute('src'); return; }
+    el.detail.hidden = false;
+    el.detail.src = d.src;
+    el.detail.style.left = d.x + '%';
+    el.detail.style.top = d.y + '%';
+    el.detail.style.width = d.w + '%';
+    el.detail.style.height = d.h + '%';
+  }
+
   function nextLabel(step) {
-    if (step.s < 3) return 'Отдалить → этап ' + (step.s + 1);
-    if (step.s === 3) return 'Показать ответ';
+    if (step.s < STAGES) return 'Отдалить → этап ' + (step.s + 1);
+    if (step.s === STAGES) return 'Показать ответ';
     if (step.i === 0) return 'Дальше';
     if (step.i === ITEMS.length) return 'Итоги 🏆';
     return 'Следующий предмет';
@@ -476,7 +498,7 @@
 
   function toggleTimer() {
     var step = state.game ? STEPS[state.game.pos] : null;
-    if (state.screen !== 'game' || !step || step.s === 4) return;
+    if (state.screen !== 'game' || !step || step.s === REVEAL) return;
     if (state.timerId) { stopTimer(); return; }
     ensureAudio();
     setTimerBtn(true);
@@ -725,13 +747,14 @@
   });
 
   // ---------- Отладка: #debug=start|rules|ready|item|end|board&i=3&s=2&tables=8&fake=1&tie=1&timer=1 ----------
+  // (s=1..4 – этапы, s=5 – ответ; подбор этапа 1: &f1=40,40&z1=15&nodetail=1)
   function fakeScores(tie) {
     var sc = {};
     ITEMS.forEach(function (it, idx) {
       var m = {};
       for (var t = 1; t <= state.tables; t++) {
-        var v = (t * 7 + idx * 3) % 5;  // детерминированно: 0..4 → 0..3
-        if (v > 3) v = 0;
+        var v = (t * 7 + idx * 3) % 6;  // детерминированно: 0..5 → 0..4
+        if (v > 4) v = 0;
         if (v) m[t] = v;
       }
       sc[it.id] = m;
@@ -761,6 +784,10 @@
     else if (scr === 'end') pos = STEPS.length - 1;
     else if (scr === 'item' || scr === 'board') {
       var i = Number(p.i || 1), s = Number(p.s || 1);
+      var it = itemAt(i);
+      if (it && p.f1) it.f1 = p.f1.split(',').map(Number);
+      if (it && p.z1) it.zoom[0] = Number(p.z1);
+      if (it && p.nodetail) it.detail = null;
       pos = STEPS.findIndex(function (st) { return st.t === 'item' && st.i === i && st.s === s; });
       if (pos < 0) pos = 1;
     }

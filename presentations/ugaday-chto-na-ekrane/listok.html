@@ -169,17 +169,18 @@
       mode.value = String(tables);
 
       function sheet(no) {
-        var rows = '<tr class="demo"><td class="n">П<small>пробный</small></td><td></td><td></td><td></td></tr>';
-        for (var i = 1; i <= ITEMS; i++) rows += '<tr><td class="n">' + i + '</td><td></td><td></td><td></td></tr>';
+        var cells = '<td></td><td></td><td></td><td></td>';  // 4 этапа
+        var rows = '<tr class="demo"><td class="n">П<small>пробный</small></td>' + cells + '</tr>';
+        for (var i = 1; i <= ITEMS; i++) rows += '<tr><td class="n">' + i + '</td>' + cells + '</tr>';
         return '<section class="sheet">' +
           '<div class="head">' +
             '<div><div class="eyebrow">Адвент · рождественский вечер</div><h1>Угадай, что на экране</h1></div>' +
             '<div class="table-no">Стол №<span class="box">' + (no || '') + '</span></div>' +
           '</div>' +
           '<div class="how">На каждом этапе пишите, <b>что это за предмет</b>, в клетку этапа. Можно передумать.<br>' +
-            'Угадали на этапе 1&nbsp;– <b>3 очка</b>, на этапе 2&nbsp;– <b>2 очка</b>, на этапе 3&nbsp;– <b>1 очко</b>.</div>' +
+            'Угадали на этапе 1&nbsp;– <b>4 очка</b>, 2&nbsp;– <b>3 очка</b>, 3&nbsp;– <b>2 очка</b>, 4&nbsp;– <b>1 очко</b>.</div>' +
           '<table>' +
-            '<thead><tr><th class="n">№</th><th>Этап 1<small>3 очка</small></th><th>Этап 2<small>2 очка</small></th><th>Этап 3<small>1 очко</small></th></tr></thead>' +
+            '<thead><tr><th class="n">№</th><th>Этап 1<small>4 очка</small></th><th>Этап 2<small>3 очка</small></th><th>Этап 3<small>2 очка</small></th><th>Этап 4<small>1 очко</small></th></tr></thead>' +
             '<tbody>' + rows + '</tbody>' +
           '</table>' +
           '<div class="foot"><span>Строка <b>«П»</b>&nbsp;– пробный предмет, он не в счёт</span><span>Счастливого Рождества! ✨</span></div>' +

@@ -45,22 +45,22 @@
       <h1 class="rules-title">Как играть</h1>
       <div class="rules-grid">
         <ol class="rules">
-          <li><span class="r-ico" aria-hidden="true">🔍</span><span>На экране&nbsp;– <b>фото предмета очень крупно</b>. Оно будет отдаляться&nbsp;– <b>3 этапа</b></span></li>
+          <li><span class="r-ico" aria-hidden="true">🔍</span><span>На экране&nbsp;– <b>фото предмета очень крупно</b>. Оно будет отдаляться&nbsp;– <b>4 этапа</b></span></li>
           <li><span class="r-ico" aria-hidden="true">✏️</span><span>На каждом этапе <b>пишите догадку на листке</b>&nbsp;– в строку с номером предмета. Можно передумать</span></li>
           <li><span class="r-ico" aria-hidden="true">⭐</span><span><b>Раньше угадали&nbsp;– больше очков</b>
-            <span class="pts"><i class="p3">этап 1 = <b>3</b></i><i class="p2">этап 2 = <b>2</b></i><i class="p1">этап 3 = <b>1</b></i></span></span></li>
+            <span class="pts"><i class="p4">этап 1 = <b>4</b></i><i class="p3">этап 2 = <b>3</b></i><i class="p2">этап 3 = <b>2</b></i><i class="p1">этап 4 = <b>1</b></i></span></span></li>
         </ol>
         <div class="mock" aria-label="Пример листка">
           <div class="mock-head"><span>Листок ответов</span><span class="mock-table">Стол № <b>4</b></span></div>
           <table class="mock-grid">
             <thead>
-              <tr><th>№</th><th>Этап 1<small>3 очка</small></th><th>Этап 2<small>2 очка</small></th><th>Этап 3<small>1 очко</small></th></tr>
+              <tr><th>№</th><th>Этап 1<small>4 очка</small></th><th>Этап 2<small>3 очка</small></th><th>Этап 3<small>2 очка</small></th><th>Этап 4<small>1 очко</small></th></tr>
             </thead>
             <tbody>
-              <tr><td>1</td><td class="hand">кот?</td><td class="hand ok">шуба</td><td class="hand ok">шуба</td></tr>
+              <tr><td>1</td><td class="hand">кот?</td><td class="hand">ковёр?</td><td class="hand ok">шуба</td><td class="hand ok">шуба</td></tr>
             </tbody>
           </table>
-          <div class="mock-note">Это шуба! Угадали на этапе 2 → <b>2 очка</b></div>
+          <div class="mock-note">Это шуба! Угадали на этапе 3 → <b>2 очка</b></div>
         </div>
       </div>
       <div class="rules-foot">
@@ -112,7 +112,10 @@
       <div class="photo-col">
         <div class="frame-box" id="frame-box">
           <div class="frame" id="frame">
-            <img id="photo" alt="" draggable="false">
+            <div class="zoomer" id="zoomer">
+              <img id="photo" alt="" draggable="false">
+              <img id="detail" class="detail" alt="" draggable="false" hidden>
+            </div>
             <div class="credit" id="credit"></div>
           </div>
           <div class="timer" id="timer" hidden>
@@ -124,7 +127,7 @@
           </div>
         </div>
         <div class="indicator" id="indicator">
-          <div class="pips" aria-hidden="true"><i></i><i></i><i></i></div>
+          <div class="pips" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
           <div class="ind-text" id="ind-text"></div>
           <div class="ind-row" id="ind-row"></div>
         </div>
@@ -138,7 +141,7 @@
           Пробный&nbsp;– <b>не в счёт</b>.<br>Всё понятно? Дальше&nbsp;– по-настоящему!
         </div>
         <div class="side-score" id="side-score">
-          <div class="side-hint">Кто угадал? Щёлкните по столу:<br><b>3 → 2 → 1 → 0</b> очков</div>
+          <div class="side-hint">Кто угадал? Щёлкните по столу:<br><b>4 → 3 → 2 → 1 → 0</b> очков</div>
           <div class="tables" id="tables"></div>
         </div>
       </aside>

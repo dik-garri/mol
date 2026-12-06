@@ -483,6 +483,16 @@ body.muted #btn-sound { color: var(--red); }
 .frame.enter { animation: frameIn 0.5s cubic-bezier(.2, .8, .2, 1); }
 .frame.enter-back { animation: frameInBack 0.5s cubic-bezier(.2, .8, .2, 1); }
 
+/* Масштабируемый слой: фото + чёткая вставка для сильного увеличения */
+.zoomer {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  transform-origin: 0 0;
+  transition: transform 1.4s cubic-bezier(.45, 0, .2, 1);
+}
 #photo {
   position: absolute;
   left: 0;
@@ -490,8 +500,11 @@ body.muted #btn-sound { color: var(--red); }
   width: 100%;
   height: 100%;
   display: block;
-  transform-origin: 0 0;
-  transition: transform 1.3s cubic-bezier(.45, 0, .2, 1);
+  user-select: none;
+}
+.detail {
+  position: absolute;
+  display: block;
   user-select: none;
 }
 
@@ -535,7 +548,8 @@ body.muted #btn-sound { color: var(--red); }
 }
 .indicator[data-s="1"] .pips i:nth-child(-n+1),
 .indicator[data-s="2"] .pips i:nth-child(-n+2),
-.indicator[data-s="3"] .pips i:nth-child(-n+3) { background: var(--gold); }
+.indicator[data-s="3"] .pips i:nth-child(-n+3),
+.indicator[data-s="4"] .pips i:nth-child(-n+4) { background: var(--gold); }
 .ind-text b { font-weight: 900; }
 .ind-row {
   padding: 0.2em 0.75em;
@@ -631,8 +645,10 @@ body.muted #btn-sound { color: var(--red); }
   font-variant-numeric: tabular-nums;
   color: rgba(122, 139, 168, 0.6);
 }
-.tbl.v3 { border-color: var(--gold); background: rgba(212, 168, 67, 0.2); color: var(--text); }
-.tbl.v3 .tbl-v { color: var(--gold); }
+.tbl.v4 { border-color: var(--gold); background: rgba(212, 168, 67, 0.2); color: var(--text); }
+.tbl.v4 .tbl-v { color: var(--gold); }
+.tbl.v3 { border-color: var(--rose); background: rgba(217, 130, 122, 0.2); color: var(--text); }
+.tbl.v3 .tbl-v { color: #E3A07A; }
 .tbl.v2 { border-color: var(--teal); background: rgba(91, 140, 168, 0.22); color: var(--text); }
 .tbl.v2 .tbl-v { color: #8FBBD6; }
 .tbl.v1 { border-color: var(--green); background: rgba(91, 168, 140, 0.2); color: var(--text); }
@@ -825,19 +841,20 @@ body.muted #btn-sound { color: var(--red); }
 }
 
 /* Очки за этапы – плашки в правилах */
-.pts { display: flex; flex-wrap: wrap; gap: 0.4em; margin-top: 0.4em; }
+.pts { display: flex; flex-wrap: wrap; gap: 0.3em; margin-top: 0.4em; }
 .pts i {
   font-style: normal;
   font-weight: 700;
-  font-size: 0.85em;
-  padding: 0.2em 0.7em;
+  font-size: 0.74em;
+  padding: 0.2em 0.55em;
   border-radius: 999px;
   border: 2px solid var(--c);
   background: color-mix(in srgb, var(--c) 18%, transparent);
   white-space: nowrap;
 }
 .pts i b { color: var(--c); font-weight: 900; }
-.pts .p3 { --c: var(--gold); }
+.pts .p4 { --c: var(--gold); }
+.pts .p3 { --c: #E3A07A; }
 .pts .p2 { --c: #8FBBD6; }
 .pts .p1 { --c: #8FD1B6; }
 .rules li > span:last-child { min-width: 0; }

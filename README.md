@@ -38,6 +38,7 @@
 | Библейская викторина (2 команды, табло и таймер) | [presentations/bibleyskaya-viktorina/](presentations/bibleyskaya-viktorina/) |
 | Изначальное Слово (Ин. 1:1–5) | [presentations/iznachalnoe-slovo/](presentations/iznachalnoe-slovo/) |
 | Иисус Христос – Творец (Ин. 1:3) | [presentations/iisus-tvorec/](presentations/iisus-tvorec/) |
+| Иисус Христос – Сын Человеческий (Ин. 1:10–18) | [presentations/syn-chelovecheskiy/](presentations/syn-chelovecheskiy/) |
 | Объясни за минуту (игра, 2 команды) | [presentations/obyasni-za-minutu/](presentations/obyasni-za-minutu/) |
 | Кто из нас? (игра для всей группы) | [presentations/kto-iz-nas/](presentations/kto-iz-nas/) |
 | Насколько ты меня знаешь? (игра для 3 семейных пар на сцене, Рождество) | [presentations/naskolko-ty-menya-znaesh/](presentations/naskolko-ty-menya-znaesh/) |

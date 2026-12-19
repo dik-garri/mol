@@ -7,7 +7,7 @@
 1. [Ночной Вифлеем](#1-ночной-вифлеем) – `img/bethlehem.jpg` – слайд 1, титул (16:9)
 2. [Свет в яслях](#2-свет-в-яслях) – `img/manger.jpg` – слайд 4 «Кто пришёл?» (3:4)
 3. [Путь вниз](#3-путь-вниз) – `img/descent.jpg` – слайд 8 «Зачем пришёл?» (3:4)
-4. [Пыльные ноги](#4-пыльные-ноги) – `img/feet.jpg` – слайд 11 «Что это значит для меня?» (3:4)
+4. [Пыльные ноги](#4-пыльные-ноги) – `img/feet.jpg` – слайд 12 «Что это значит для меня?» (3:4)
 
 ---
 
@@ -49,7 +49,7 @@ Create a vertical portrait image, aspect ratio 3:4. A cinematic digital painting
 
 ## 4. Пыльные ноги
 
-Файл: **`img/feet.jpg`** · слайд 11 «4. Что это значит для меня?», вертикальный портрет слева. Мысль: Иисус уставал и ходил пешком (Ин. 4:6) – Он был настоящим человеком.
+Файл: **`img/feet.jpg`** · слайд 12 «4. Что это значит для меня?», вертикальный портрет слева. Мысль: Иисус уставал и ходил пешком (Ин. 4:6) – Он был настоящим человеком.
 
 ```
 Create a vertical portrait image, aspect ratio 3:4. A cinematic digital painting, low-angle close-up of the tired, dusty feet of a first-century traveler in worn leather sandals, resting on a dirt road beside an old round stone well in Samaria. Visible are only the feet, ankles and the lower hem of a simple homespun robe – no face, no upper body. Dust on the skin, small stones and dry grass on the road, the rough stones of the well beside him. Warm late-afternoon golden sunlight from the side with long soft shadows. Dramatic chiaroscuro lighting, semi-realistic painterly style, textured brushwork, restrained detail. Muted palette: deep navy blue (#0F1B2D) shadows and background, warm gold (#D4A843) sunlight, teal (#5B8CA8) rim light on the edges of the robe and stones. Quiet, humble, human mood. No text, no letters, no watermark.

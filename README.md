@@ -47,6 +47,7 @@
 | Что было раньше? (игра по столам, Адвент) | [presentations/chto-bylo-ranshe/](presentations/chto-bylo-ranshe/) |
 | Правда или неправда? (игра по столам, Адвент) | [presentations/pravda-ili-nepravda/](presentations/pravda-ili-nepravda/) |
 | Угадай, что на экране (игра по столам, Адвент) | [presentations/ugaday-chto-na-ekrane/](presentations/ugaday-chto-na-ekrane/) |
+| Воплощение – Бог стал Человеком (Флп. 2:5–11, проповедь для общего собрания, тема 10 по Бёрнэму) | [presentations/voploshchenie/](presentations/voploshchenie/) |
 
 ## Проповеди
 
@@ -68,6 +69,7 @@
 | Самарянка | [sermons/samaryanka.md](sermons/samaryanka.md) |
 | Вера | [sermons/vera.md](sermons/vera.md) |
 | Вечеря Господня (проповедь + ход вечери) | [sermons/vecherya-gospodnya.md](sermons/vecherya-gospodnya.md) |
+| Воплощение – Бог стал Человеком (Флп. 2:5–11, с пометками слайдов презентации) | [sermons/voploshchenie.md](sermons/voploshchenie.md) |
 
 ## Материалы (веб-интерфейс)
 

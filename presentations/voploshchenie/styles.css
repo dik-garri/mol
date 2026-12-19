@@ -1,0 +1,427 @@
+/* Воплощение – Бог стал Человеком (проповедь для всей церкви)
+ * Тема «Свет во тьме»: navy фон, светлый текст.
+ * Символика цвета: gold – Божественное (Бог), teal – человеческое (человек).
+ * Аудитория – все возрасты: крупный текст, мало слов на слайде.
+ */
+
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700;800&family=Lora:ital,wght@0,400;0,600;1,400;1,600&display=swap');
+
+:root {
+  --background-color: #0F1B2D;
+  --section-divider-bg: #0A1220;
+  --panel: #16253B;
+  --panel-2: #1C2E47;
+
+  --heading-font: "Montserrat", Helvetica, sans-serif;
+  --body-font: "Montserrat", Helvetica, sans-serif;
+  --scripture-font: "Lora", Georgia, serif;
+  --base-font-size: 32px;
+  --text-size: 20pt;
+  --h1-size: 54pt;
+  --h2-size: 34pt;
+  --h3-size: 22pt;
+
+  --gold: #D4A843;           /* Бог, свет */
+  --teal: #6FA3C1;           /* человек (чуть светлее #5B8CA8 – для контраста на тёмном) */
+  --text-color: #F0EBE0;
+  --muted-color: #9AA9C0;
+  --line-color: #2A3A52;
+  --red: #C75B5B;
+
+  --slide-padding: 64px;
+  --slide-padding-top: 44px;
+  --radius: 12px;
+}
+
+/* ============ BASE ============ */
+.reveal { font-family: var(--body-font); font-size: var(--base-font-size); }
+.reveal-viewport { background-color: var(--background-color); }
+.reveal-viewport.is-section-divider .slide-background.present { background-color: var(--section-divider-bg) !important; }
+
+.reveal h1, .reveal h2, .reveal h3 {
+  font-family: var(--heading-font);
+  text-transform: none;
+  color: var(--gold);
+  font-weight: 700;
+  line-height: 1.2;
+  margin: 0;
+}
+.reveal h1 { font-size: var(--h1-size); }
+.reveal h2 { font-size: var(--h2-size); }
+.reveal h3 { font-size: var(--h3-size); }
+
+.reveal p, .reveal li, .reveal td, .reveal th {
+  font-size: var(--text-size);
+  color: var(--text-color);
+  line-height: 1.5;
+  margin: 0;
+}
+.reveal strong, .reveal b { font-weight: 700; }
+
+.reveal .slides section {
+  height: 100%;
+  display: flex !important;
+  flex-direction: column !important;
+  padding: var(--slide-padding-top) var(--slide-padding) var(--slide-padding) !important;
+  box-sizing: border-box;
+  text-align: left;
+}
+.reveal .slides section > .content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 26px;
+  padding-top: 18px;
+}
+
+/* ============ UTILITIES ============ */
+.text-lg { font-size: 22pt !important; }
+.text-xl { font-size: 24pt !important; }
+.text-2xl { font-size: 28pt !important; }
+.text-3xl { font-size: 32pt !important; }
+.text-4xl { font-size: 38pt !important; }
+.text-muted { color: var(--muted-color) !important; }
+.text-center { text-align: center !important; }
+.gold { color: var(--gold) !important; }
+.teal { color: var(--teal) !important; }
+.glow { color: var(--gold) !important; text-shadow: 0 0 24px rgba(212, 168, 67, 0.45); }
+
+.eyebrow {
+  font-size: 14pt !important;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--muted-color) !important;
+}
+
+/* ============ SECTION DIVIDERS ============ */
+.reveal .slides section.section-divider {
+  justify-content: center !important;
+  align-items: center !important;
+  text-align: center;
+}
+.reveal .slides section.section-divider h1 { text-align: center; }
+.divider-rule {
+  width: 140px;
+  height: 3px;
+  margin: 22px auto;
+  background: linear-gradient(90deg, var(--gold), var(--teal));
+  border-radius: 2px;
+}
+
+/* Number badge for the 4 questions */
+.qnum {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  border: 2px solid var(--gold);
+  color: var(--gold) !important;
+  font-size: 26pt !important;
+  font-weight: 800;
+  line-height: 1 !important;
+}
+
+/* ============ HERO DIVIDER (portrait image left) ============ */
+.reveal .slides section.hero-divider {
+  display: grid !important;
+  grid-template-columns: 470px 1fr;
+  align-items: stretch !important;
+  justify-content: stretch !important;
+  padding: 0 !important;
+  text-align: left;
+}
+.hero-portrait { position: relative; height: 100%; overflow: hidden; }
+.hero-portrait img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.hero-portrait::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgba(10, 18, 32, 0.25) 0%, rgba(10, 18, 32, 0) 35%, rgba(10, 18, 32, 0) 70%, var(--section-divider-bg) 100%);
+}
+.hero-text {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 18px;
+  padding: 0 70px 0 40px;
+}
+.hero-text .divider-rule { margin: 6px 0; }
+
+/* ============ TITLE (full-bleed background) ============ */
+.reveal .slides section.title-slide {
+  padding: 0 !important;
+  justify-content: center !important;
+}
+.bg-image { position: absolute; inset: 0; overflow: hidden; }
+.bg-image img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.bg-image::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgba(10, 18, 32, 0.92) 0%, rgba(10, 18, 32, 0.75) 45%, rgba(10, 18, 32, 0.15) 100%);
+}
+.title-text {
+  position: relative;
+  padding: 0 80px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  max-width: 760px;
+}
+.title-text h1 { font-size: 72pt; letter-spacing: 0.01em; }
+
+/* Image placeholders: onerror adds .missing to the container */
+.hero-portrait, .bg-image, .side-image {
+  background:
+    radial-gradient(circle at 30% 25%, rgba(212, 168, 67, 0.22), transparent 55%),
+    radial-gradient(circle at 75% 80%, rgba(91, 140, 168, 0.25), transparent 60%),
+    #0B1522;
+}
+.hero-portrait.missing::before, .side-image.missing::before {
+  content: '\1F5BC';
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 46pt;
+  opacity: 0.25;
+}
+
+/* Side image inside a content slide */
+.side-image {
+  position: relative;
+  border-radius: var(--radius);
+  overflow: hidden;
+  height: 100%;
+  min-height: 0;
+}
+.side-image img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+/* ============ SCRIPTURE ============ */
+.reveal blockquote {
+  border-left: 4px solid var(--gold);
+  padding: 6px 0 6px 26px;
+  margin: 0;
+  width: 100%;
+  box-sizing: border-box;
+  background: none;
+  box-shadow: none;
+  font-family: var(--scripture-font);
+  font-style: normal;
+}
+.reveal blockquote p {
+  font-family: var(--scripture-font);
+  font-size: 26pt;
+  line-height: 1.45;
+}
+.reveal blockquote.big p { font-size: 30pt; }
+.reveal blockquote.small p { font-size: 22pt; }
+.reveal blockquote.teal-line { border-left-color: var(--teal); }
+.reveal blockquote cite {
+  display: block;
+  margin-top: 10px;
+  font-family: var(--body-font);
+  font-style: normal;
+  font-weight: 700;
+  font-size: 16pt;
+  color: var(--gold);
+}
+.reveal blockquote.teal-line cite { color: var(--teal); }
+.reveal mark {
+  background: none;
+  color: var(--gold);
+  font-weight: 600;
+}
+.reveal mark.t { color: var(--teal); }
+
+/* ============ CARDS ============ */
+.card {
+  background: var(--panel);
+  border-radius: var(--radius);
+  border-top: 4px solid var(--gold);
+  padding: 22px 26px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.card.teal-top { border-top-color: var(--teal); }
+.card h3 { font-size: 22pt; }
+.card.teal-top h3 { color: var(--teal); }
+.card p { font-size: 19pt; line-height: 1.45; color: #D9DEE6; }
+.card .ref { font-size: 14pt; font-weight: 700; color: var(--muted-color); }
+
+/* Chips (короткие ярлыки) */
+.chips { display: flex; flex-wrap: wrap; gap: 14px; }
+.chip {
+  background: var(--panel-2);
+  border-radius: 999px;
+  padding: 10px 24px;
+  font-size: 18pt !important;
+  font-weight: 600;
+}
+
+/* «Неверный ответ» – зачёркнутые варианты */
+.wrong {
+  background: var(--panel);
+  border-radius: var(--radius);
+  padding: 18px 22px;
+  text-align: center;
+}
+.wrong p { font-size: 18pt; color: var(--muted-color); }
+.wrong.struck p { text-decoration: line-through; text-decoration-color: var(--red); text-decoration-thickness: 3px; }
+
+/* ============ 100% + 100% ============ */
+.equation {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 30px;
+  text-align: center;
+}
+.equation .big {
+  font-size: 64pt !important;
+  font-weight: 800;
+  line-height: 1 !important;
+}
+.equation .lbl { font-size: 22pt !important; font-weight: 600; margin-top: 8px; }
+.equation .plus { font-size: 48pt !important; color: var(--muted-color); font-weight: 300; }
+
+/* ============ «Если бы сценарий писали мы» ============ */
+.compare { display: grid; grid-template-columns: 1fr 60px 1fr; row-gap: 12px; align-items: center; }
+.compare .h { font-size: 15pt !important; font-weight: 700; letter-spacing: 0.15em; text-transform: uppercase; color: var(--muted-color); }
+.compare .ours { font-size: 20pt !important; color: var(--muted-color); }
+.compare .gods { font-size: 20pt !important; font-weight: 600; color: var(--text-color); }
+.compare .arr { text-align: center; color: var(--gold); font-size: 18pt !important; }
+.compare .row-bg { grid-column: 1 / -1; }
+
+/* ============ BRIDGE DIAGRAM ============ */
+.bridge {
+  display: grid;
+  grid-template-columns: 1fr 1.25fr 1fr;
+  align-items: center;
+  gap: 0;
+}
+.bridge .end {
+  background: var(--panel);
+  border-radius: var(--radius);
+  padding: 22px 10px;
+  text-align: center;
+}
+.bridge .end p { font-size: 24pt; font-weight: 700; }
+.bridge .mid {
+  position: relative;
+  margin: 0 -8px;
+  padding: 22px 16px;
+  border-radius: var(--radius);
+  background: linear-gradient(90deg, rgba(212, 168, 67, 0.22), rgba(111, 163, 193, 0.22));
+  border: 2px solid var(--gold);
+  text-align: center;
+}
+.bridge .mid p { font-size: 24pt; font-weight: 800; }
+.bridge .mid .sub { font-size: 15pt !important; font-weight: 600; color: var(--muted-color); }
+
+/* ============ STAIRS (Флп. 2:6–8) ============ */
+.stairs { display: flex; flex-direction: column; gap: 8px; }
+.step {
+  background: var(--panel);
+  border-left: 4px solid var(--gold);
+  border-radius: 8px;
+  padding: 12px 22px;
+  display: flex;
+  gap: 18px;
+  align-items: baseline;
+}
+.step .n { font-size: 15pt !important; font-weight: 800; color: var(--gold); min-width: 22px; }
+.step p { font-size: 22pt; }
+.step .q { font-family: var(--scripture-font); font-style: italic; color: var(--text-color); }
+.step .m { font-size: 17pt !important; color: var(--muted-color); }
+.stairs .s1 { margin-left: 0; }
+.stairs .s2 { margin-left: 50px; }
+.stairs .s3 { margin-left: 100px; }
+.stairs .s4 { margin-left: 150px; }
+.stairs .s5 { margin-left: 200px; border-left-color: var(--red); }
+.up-panel {
+  border: 2px solid var(--gold);
+  border-radius: var(--radius);
+  padding: 18px 20px;
+  text-align: center;
+  background: rgba(212, 168, 67, 0.1);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  justify-content: center;
+}
+
+/* ============ TWO COLUMNS: мир vs Христос ============ */
+.measure { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
+.measure .col { background: var(--panel); border-radius: var(--radius); padding: 24px 28px; display: flex; flex-direction: column; gap: 12px; }
+.measure .col.world { opacity: 0.85; }
+.measure .col.christ { border: 2px solid var(--gold); }
+.measure .col h3 { font-size: 22pt; }
+.measure .col.world h3 { color: var(--muted-color); }
+.measure .col p { font-size: 24pt; }
+
+/* Practice lines */
+.practice { display: flex; flex-direction: column; gap: 22px; }
+.practice .line { display: flex; gap: 22px; align-items: center; }
+.practice .line i { color: var(--gold); font-size: 26pt; width: 44px; text-align: center; }
+.practice .line p { font-size: 24pt; }
+
+/* Takeaway / summary */
+.takeaways { display: flex; flex-direction: column; gap: 18px; }
+.takeaways .t { display: flex; gap: 20px; align-items: center; background: var(--panel); border-radius: var(--radius); padding: 16px 24px; }
+.takeaways .t .qnum { width: 48px; height: 48px; font-size: 20pt !important; flex: none; }
+.takeaways .t p { font-size: 22pt; }
+
+/* Fragments: мягкое появление */
+.reveal .slides section .fragment.fade-up { transform: translateY(16px); }
+.reveal .slides section .fragment.fade-up.visible { transform: none; }
+
+/* hero-divider: заголовок по левому краю (section-divider центрирует) */
+.reveal .slides section.hero-divider h1 { text-align: left; font-size: 48pt; }
+
+/* ============ ТЕЗИСЫ (v2: меньше текста) ============ */
+.thesis {
+  background: var(--panel);
+  border-top: 4px solid var(--gold);
+  border-radius: var(--radius);
+  padding: 22px 20px;
+  text-align: center;
+}
+.thesis.teal-top { border-top-color: var(--teal); }
+.thesis p { font-size: 24pt; font-weight: 700; line-height: 1.3; }
+.thesis p i { color: var(--gold); margin-right: 12px; }
+.thesis.teal-top p i { color: var(--teal); }
+
+.reveal ul.theses { list-style: none; padding: 0; margin: 4px 0 0; }
+.reveal ul.theses li { font-size: 22pt; font-weight: 600; padding-left: 26px; position: relative; margin-bottom: 6px; }
+.reveal ul.theses li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.62em;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--gold);
+}
+.card.teal-top ul.theses li::before { background: var(--teal); }
+
+/* Пары «Каков Бог / Каким быть человеку» на слайде части 4 */
+.pair { border-left: 4px solid var(--gold); padding: 4px 0 4px 20px; }
+.pair.teal-pair { border-left-color: var(--teal); }
+.pair .lbl { font-size: 15pt !important; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; }
+.pair .v { font-family: var(--scripture-font); font-size: 24pt; }
+.pair .r { font-size: 14pt; font-weight: 700; color: var(--muted-color); }
+
+.step .q { font-size: 26pt !important; font-style: normal !important; }
+.compare .ours, .compare .gods { font-size: 24pt !important; }
+.practice .line p { font-size: 30pt; }
+.practice .line i { font-size: 32pt; width: 56px; }
+.practice { gap: 34px; }
+#final blockquote.big p { font-size: 38pt; }

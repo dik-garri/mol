@@ -2,6 +2,22 @@
   "sermons": [
     {
       "type": "sermon",
+      "title": "Воплощение – Бог стал Человеком",
+      "subtitle": "",
+      "date": "2026-12",
+      "tags": [
+        "Флп. 2",
+        "Ин. 1",
+        "воплощение",
+        "Рождество",
+        "кенозис",
+        "Бёрнэм"
+      ],
+      "path": "sermons/voploshchenie.md",
+      "slug": "voploshchenie"
+    },
+    {
+      "type": "sermon",
       "title": "Не любите мира",
       "subtitle": "Люблю мир или просто поступаю разумно?",
       "date": "2026-09",

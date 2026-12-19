@@ -232,6 +232,10 @@ async function openReader(type, slug) {
     if (!/^([a-z]+:|\/)/i.test(src)) img.src = new URL(src, mdUrl).href;
     img.loading = "lazy";
   }
+  for (const a of $("#reader-content").querySelectorAll("a[href]")) {
+    const href = a.getAttribute("href");
+    if (!/^([a-z]+:|\/|#)/i.test(href)) a.href = new URL(href, mdUrl).href;
+  }
 
   showReader();
   document.title = `${item.title} – Молодёжка`;

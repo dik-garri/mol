@@ -509,6 +509,26 @@ header p {
   border: 1px solid var(--border, rgba(127, 127, 127, 0.3));
 }
 
+.reader-content .downloads {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 16px 0 32px;
+}
+
+.reader-content .dl-btn {
+  display: inline-block;
+  padding: 12px 22px;
+  border-radius: 10px;
+  background: var(--primary);
+  color: #0F1B2D;
+  font-weight: 700;
+  text-decoration: none;
+  transition: opacity 0.15s;
+}
+
+.reader-content .dl-btn:hover { opacity: 0.85; }
+
 .reader-content strong { color: var(--text); font-weight: 700; }
 .reader-content em { font-style: italic; }
 

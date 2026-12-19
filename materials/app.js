@@ -200,7 +200,7 @@ async function openReader(type, slug) {
     showList();
     return;
   }
-  const res = await fetch(`../${item.path}`);
+  const res = await fetch(`../${item.path}`, { cache: "no-cache" });
   if (!res.ok) {
     $("#reader-content").innerHTML = `<p style="color: var(--muted);">Не удалось загрузить материал.</p>`;
     showReader();
@@ -335,7 +335,7 @@ function init() {
 
 (async function load() {
   try {
-    const res = await fetch("data.json");
+    const res = await fetch("data.json", { cache: "no-cache" });
     state.data = await res.json();
   } catch (e) {
     console.error("Failed to load data.json", e);

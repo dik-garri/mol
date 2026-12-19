@@ -6,9 +6,8 @@
 
 1. [Ночной Вифлеем](#1-ночной-вифлеем) – `img/bethlehem.jpg` – слайд 1, титул (16:9)
 2. [Свет в яслях](#2-свет-в-яслях) – `img/manger.jpg` – слайд 4 «Кто пришёл?» (3:4)
-3. [Пастухи и ягнята](#3-пастухи-и-ягнята) – `img/shepherds.jpg` – слайд 8 «Пастухи и ягнята» (2:3)
-4. [Путь вниз](#4-путь-вниз) – `img/descent.jpg` – слайд 9 «Зачем пришёл?» (3:4)
-5. [Пыльные ноги](#5-пыльные-ноги) – `img/feet.jpg` – слайд 12 «Что это значит для меня?» (3:4)
+3. [Путь вниз](#3-путь-вниз) – `img/descent.jpg` – слайд 8 «Зачем пришёл?» (3:4)
+4. [Пыльные ноги](#4-пыльные-ноги) – `img/feet.jpg` – слайд 11 «Что это значит для меня?» (3:4)
 
 ---
 
@@ -36,33 +35,21 @@ Create a vertical portrait image, aspect ratio 3:4. A cinematic digital painting
 
 ---
 
-## 3. Пастухи и ягнята
+## 3. Путь вниз
 
-Файл: **`img/shepherds.jpg`** · слайд 8 «Пастухи и ягнята», узкая картинка слева. Мысль: пастухи, возможно стерёгшие ягнят для храмовых жертв, первыми услышали об Агнце Божьем.
-
-```
-Create a tall vertical portrait image, aspect ratio 2:3. A cinematic digital painting of night fields outside Bethlehem in the first century. In the lower part of the frame, two or three poor Judean shepherds in rough brown wool cloaks and head coverings sit by a small dying campfire, surrounded by a flock of pure white young lambs; one shepherd holds a small lamb in his arms. Far in the distance, on a dark hill, the faint silhouette of Jerusalem with the Temple. In the upper part of the frame, a soft warm golden light breaks through the night sky and falls on them; the shepherds look up in awe and fear, their weathered faces lit by the light. Strong vertical composition: heavenly light at the top, lambs at the bottom. Dramatic chiaroscuro lighting, semi-realistic painterly style, textured brushwork, restrained detail. Muted palette: deep navy blue (#0F1B2D) night, warm gold (#D4A843) heavenly light, teal (#5B8CA8) rim light on cloaks and wool. Reverent, awestruck mood. No angels drawn as figures with wings, no halo rings, no text, no letters, no watermark.
-```
-
-![shepherds](img/shepherds.jpg)
-
----
-
-## 4. Путь вниз
-
-Файл: **`img/descent.jpg`** · слайд 9 «3. Зачем пришёл?», вертикальный портрет слева. Мысль Флп. 2:6–8: от славы – вниз, до креста.
+Файл: **`img/descent.jpg`** · слайд 8 «3. Зачем пришёл?», вертикальный портрет слева. Мысль Флп. 2:6–8: от славы – **вниз**, до креста. Фигура идёт вниз навстречу зрителю, свет у неё за спиной, лицо в тени.
 
 ```
-Create a vertical portrait image, aspect ratio 3:4. A cinematic digital painting of a long ancient stone staircase descending from a radiant golden light at the very top of the frame down into deep blue darkness at the bottom. A single man in a simple plain undyed robe, seen only from behind, walks steadily down the steps, leaving the glory behind him, carrying nothing. His face is NOT visible. At the bottom of the stairs, in the shadows, the faint silhouette of a rough wooden cross on a small hill. Strong vertical composition: glory above, humility and the cross below; the light from above falls on his shoulders and on the steps. Dramatic chiaroscuro lighting, semi-realistic painterly style, textured brushwork, restrained detail. Muted palette: deep navy blue (#0F1B2D) shadows, warm gold (#D4A843) light at the top, teal (#5B8CA8) rim light on the figure and stone edges. Solemn, quiet, reverent mood. No halo rings, no text, no letters, no watermark.
+Create a vertical portrait image, aspect ratio 3:4. A cinematic digital painting. The camera stands at the BOTTOM of a long ancient stone staircase and looks UP the stairs. At the very top of the staircase there is an open doorway full of radiant golden light (glory). A single man in a simple plain undyed robe has just left that light and is walking DOWN the stairs TOWARD the viewer, already halfway down, one foot stepping onto the next lower step, arms relaxed, carrying nothing. He is strongly backlit by the golden light behind him, so his figure is almost a silhouette and his face is completely in shadow – no facial features visible. In the foreground at the very bottom of the frame, closest to the viewer, stands the dark silhouette of a rough wooden cross on rocky ground, at the foot of the stairs – the place he is walking down to. The lower steps near the cross are in deep blue darkness. Clear sense of descending movement: from glory above, down into darkness, toward the cross. Dramatic chiaroscuro lighting, semi-realistic painterly style, textured brushwork, restrained detail. Muted palette: deep navy blue (#0F1B2D) shadows, warm gold (#D4A843) light from the top doorway, teal (#5B8CA8) rim light on the edges of the robe and the stones. Solemn, quiet, reverent mood. The man must be walking down toward the viewer, NOT up and NOT away. No halo rings, no text, no letters, no watermark.
 ```
 
 ![descent](img/descent.jpg)
 
 ---
 
-## 5. Пыльные ноги
+## 4. Пыльные ноги
 
-Файл: **`img/feet.jpg`** · слайд 12 «4. Что это значит для меня?», вертикальный портрет слева. Мысль: Иисус уставал и ходил пешком (Ин. 4:6) – Он был настоящим человеком.
+Файл: **`img/feet.jpg`** · слайд 11 «4. Что это значит для меня?», вертикальный портрет слева. Мысль: Иисус уставал и ходил пешком (Ин. 4:6) – Он был настоящим человеком.
 
 ```
 Create a vertical portrait image, aspect ratio 3:4. A cinematic digital painting, low-angle close-up of the tired, dusty feet of a first-century traveler in worn leather sandals, resting on a dirt road beside an old round stone well in Samaria. Visible are only the feet, ankles and the lower hem of a simple homespun robe – no face, no upper body. Dust on the skin, small stones and dry grass on the road, the rough stones of the well beside him. Warm late-afternoon golden sunlight from the side with long soft shadows. Dramatic chiaroscuro lighting, semi-realistic painterly style, textured brushwork, restrained detail. Muted palette: deep navy blue (#0F1B2D) shadows and background, warm gold (#D4A843) sunlight, teal (#5B8CA8) rim light on the edges of the robe and stones. Quiet, humble, human mood. No text, no letters, no watermark.

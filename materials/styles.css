@@ -499,6 +499,16 @@ header p {
 .reader-content blockquote p { margin-bottom: 6px; }
 .reader-content blockquote p:last-child { margin-bottom: 0; }
 
+.reader-content img {
+  display: block;
+  width: 100%;
+  max-width: 720px;
+  height: auto;
+  margin: 10px 0 18px;
+  border-radius: 8px;
+  border: 1px solid var(--border, rgba(127, 127, 127, 0.3));
+}
+
 .reader-content strong { color: var(--text); font-weight: 700; }
 .reader-content em { font-style: italic; }
 

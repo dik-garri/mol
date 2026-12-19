@@ -225,6 +225,13 @@ async function openReader(type, slug) {
     tagsBox.appendChild(tag);
   }
   $("#reader-content").innerHTML = marked.parse(body);
+  // relative image paths in .md are relative to the .md file, not to materials/
+  const mdUrl = new URL(`../${item.path}`, location.href);
+  for (const img of $("#reader-content").querySelectorAll("img")) {
+    const src = img.getAttribute("src") || "";
+    if (!/^([a-z]+:|\/)/i.test(src)) img.src = new URL(src, mdUrl).href;
+    img.loading = "lazy";
+  }
 
   showReader();
   document.title = `${item.title} – Молодёжка`;

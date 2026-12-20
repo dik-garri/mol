@@ -425,3 +425,28 @@
 .practice .line i { font-size: 32pt; width: 56px; }
 .practice { gap: 34px; }
 #final blockquote.big p { font-size: 38pt; }
+
+/* Кнопка «На весь экран» (только титульный слайд) */
+.fs-btn {
+  position: fixed;
+  top: 18px;
+  right: 18px;
+  z-index: 50;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 18px;
+  font-family: "Montserrat", sans-serif;
+  font-size: 15px;
+  font-weight: 600;
+  color: #F0EBE0;
+  background: rgba(15, 27, 45, 0.7);
+  border: 1px solid rgba(212, 168, 67, 0.7);
+  border-radius: 10px;
+  cursor: pointer;
+  backdrop-filter: blur(4px);
+  transition: background 0.15s, border-color 0.15s;
+}
+.fs-btn i { color: #D4A843; }
+.fs-btn:hover { background: rgba(212, 168, 67, 0.25); border-color: #D4A843; }
+.fs-btn[hidden] { display: none; }

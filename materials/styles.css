@@ -594,3 +594,16 @@ header p {
   box-decoration-break: clone;
   -webkit-box-decoration-break: clone;
 }
+
+/* Блоки «Для детей» в конспектах проповедей */
+.reader-content .kids {
+  border: 1px solid rgba(91, 168, 140, 0.45);
+  border-left: 5px solid #5BA88C;
+  background: rgba(91, 168, 140, 0.09);
+  border-radius: 0 10px 10px 0;
+  padding: 14px 22px 6px;
+  margin: 22px 0 28px;
+}
+.reader-content .kids > p:first-child { margin-bottom: 8px; color: #5BA88C; }
+.reader-content .kids > p:first-child strong { color: #5BA88C; }
+.reader-content .kids blockquote { margin: 12px 0; }

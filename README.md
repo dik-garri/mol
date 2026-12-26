@@ -71,6 +71,7 @@
 | Вера | [sermons/vera.md](sermons/vera.md) |
 | Вечеря Господня (проповедь + ход вечери) | [sermons/vecherya-gospodnya.md](sermons/vecherya-gospodnya.md) |
 | Воплощение – Бог стал Человеком (Флп. 2:5–11, с пометками слайдов презентации) | [sermons/voploshchenie.md](sermons/voploshchenie.md) |
+| Примиритель, и Ему покорность народов (Адвент 4, Быт. 49:10) | [sermons/primiritel.md](sermons/primiritel.md) |
 
 ## Материалы (веб-интерфейс)
 
